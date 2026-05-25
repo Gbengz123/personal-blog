@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@config '../tailwind.config.js';
+/* =========================
+   LIGHT THEME (default)
+========================= */
+:root {
+  --background: 246 244 241;
+  --surface: 255 255 255;
+  --sidebar: 241 238 234;
+  --border-default: 231 225 218;
+
+  --text-primary: 29 27 26;
+  --text-secondary: 122 116 110;
+  --text-muted: 157 148 140;
+
+  --primary: 192 82 42;
+  --primary-hover: 211 98 57;
+  --primary-subtle: 244 228 220;
+
+  --success: 22 163 74;
+  --success-subtle: 220 252 231;
+  --success-dark: 20 83 45;
+
+  --danger: 255 93 93;
+  --danger-subtle: 255 226 226;
+
+  --tag: 236 232 227;
+}
+
+/* =========================
+   DARK THEME
+========================= */
+.dark {
+  --background: 26 26 24;
+  --surface: 39 39 36;
+  --sidebar: 22 19 31;
+  --border-default: 42 38 51;
+
+  --text-primary: 245 243 241;
+  --text-secondary: 163 155 149;
+  --text-muted: 111 104 117;
+
+  --primary: 208 99 57;
+  --primary-hover: 176 74 38;
+  --primary-subtle: 80 50 40;
+
+  --success: 22 163 74;
+  --success-subtle: 20 83 45;
+  --success-dark: 20 83 45;
+
+  --danger: 255 93 93;
+  --danger-subtle: 60 20 20;
+
+  --tag: 42 38 51;
+}
