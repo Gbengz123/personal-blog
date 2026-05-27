@@ -1,57 +1,188 @@
 @import "tailwindcss";
-@config '../tailwind.config.js';
 /* =========================
    LIGHT THEME (default)
 ========================= */
 :root {
-  --background: 246 244 241;
-  --background-hover: ;
-  --background-active: ;
-  --surface: 255 255 255;
-  --sidebar: 241 238 234;
-  --border-default: 231 225 218;
-
-  --text-primary: 29 27 26;
-  --text-secondary: 122 116 110;
-  --text-muted: 157 148 140;
-
-  --primary: 192 82 42;
-  --primary-hover: 211 98 57;
-  --primary-subtle: 244 228 220;
-
-  --success: 22 163 74;
-  --success-subtle: 220 252 231;
-  --success-dark: 20 83 45;
-
-  --danger: 255 93 93;
-  --danger-subtle: 255 226 226;
-
-  --tag: 236 232 227;
+  --font-size: 16px;
+  --background: #FAF9F6;
+  --foreground: #1A1918;
+  --card: #FFFFFF;
+  --card-foreground: #1A1918;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1918;
+  --primary: #1A1918;
+  --primary-foreground: #FAF9F6;
+  --secondary: #F3F1EC;
+  --secondary-foreground: #1A1918;
+  --muted: #F3F1EC;
+  --muted-foreground: #7A7066;
+  --accent: #C05C3C;
+  --accent-foreground: #FFFFFF;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(26, 25, 24, 0.1);
+  --input: transparent;
+  --input-background: #F3F1EC;
+  --switch-background: #C8C4BE;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #C05C3C;
+  --chart-1: #C05C3C;
+  --chart-2: #5B8FA8;
+  --chart-3: #7A9E7E;
+  --chart-4: #E8A87C;
+  --chart-5: #9B7BB8;
+  --radius: 0.75rem;
+  --sidebar: #F7F5F0;
+  --sidebar-foreground: #1A1918;
+  --sidebar-primary: #1A1918;
+  --sidebar-primary-foreground: #FAF9F6;
+  --sidebar-accent: #EDE9E3;
+  --sidebar-accent-foreground: #1A1918;
+  --sidebar-border: rgba(26, 25, 24, 0.08);
+  --sidebar-ring: #C05C3C;
 }
 
-/* =========================
-   DARK THEME
-========================= */
 .dark {
-  --background: 26 26 24;
-  --surface: 39 39 36;
-  --sidebar: 22 19 31;
-  --border-default: 42 38 51;
+  --background: #17161A;
+  --foreground: #EDE9E3;
+  --card: #211F24;
+  --card-foreground: #EDE9E3;
+  --popover: #211F24;
+  --popover-foreground: #EDE9E3;
+  --primary: #EDE9E3;
+  --primary-foreground: #1A1918;
+  --secondary: #2A2730;
+  --secondary-foreground: #EDE9E3;
+  --muted: #2A2730;
+  --muted-foreground: #9E9890;
+  --accent: #D4745A;
+  --accent-foreground: #FFFFFF;
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: rgba(237, 233, 227, 0.1);
+  --input: #2A2730;
+  --input-background: #2A2730;
+  --switch-background: #4A4650;
+  --ring: #D4745A;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #D4745A;
+  --chart-2: #7BAFC8;
+  --chart-3: #9ABE9E;
+  --chart-4: #E8B896;
+  --chart-5: #B59BC8;
+  --sidebar: #1E1C21;
+  --sidebar-foreground: #EDE9E3;
+  --sidebar-primary: #D4745A;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #2A2730;
+  --sidebar-accent-foreground: #EDE9E3;
+  --sidebar-border: rgba(237, 233, 227, 0.08);
+  --sidebar-ring: #D4745A;
+}
 
-  --text-primary: 245 243 241;
-  --text-secondary: 163 155 149;
-  --text-muted: 111 104 117;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
 
-  --primary: 208 99 57;
-  --primary-hover: 176 74 38;
-  --primary-subtle: 80 50 40;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
 
-  --success: 22 163 74;
-  --success-subtle: 20 83 45;
-  --success-dark: 20 83 45;
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
 
-  --danger: 255 93 93;
-  --danger-subtle: 60 20 20;
+  /**
+  * Default typography styles for HTML elements (h1-h4, p, label, button, input).
+  * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
+  */
 
-  --tag: 42 38 51;
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
 }

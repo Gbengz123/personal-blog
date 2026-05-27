@@ -1,25 +1,49 @@
-import { Outlet } from 'react-router-dom';
 import { Pen } from 'lucide-react';
+import { useOutletContext } from 'react-router-dom';
+import type { AppOutletContext } from '../app/App';
+import { Moon, Sun } from 'lucide-react';
 
-function AuthLayout() {
+function AuthLayout({ children }: { children: React.ReactNode }) {
+  const { theme, setTheme } = useOutletContext<AppOutletContext>();
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4 py-12">
-      {/* Icon */}
-      <div className="w-14 h-14 bg-primary rounded-[14px] flex items-center justify-center mb-5">
-        <Pen className="w-6 h-6 text-white"></Pen>
+    <div className="min-h-screen bg-background flex items-center justify-center p-6 relative overflow-hidden">
+      <div
+        className="absolute inset-0 opacity-5"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 30% 70%, #D4745A 0%, transparent 60%), radial-gradient(circle at 70% 30%, #7BAFC8 0%, transparent 60%)',
+        }}
+      />
+      <button
+        onClick={() => {
+          setTheme(theme === 'dark' ? 'light' : 'dark');
+        }}
+        className="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer"
+      >
+        {theme === 'dark' ? <Moon /> : <Sun />}
+      </button>
+      <div className="relative z-10 w-full max-w-sm">
+        <div className="text-center mb-8">
+          <div className="w-12 h-12 bg-accent rounded-xl flex items-center justify-center mx-auto mb-4">
+            <Pen size={22} className="text-accent-foreground" />
+          </div>
+          <h1
+            style={{ fontFamily: 'var(--font-serif)' }}
+            className="text-2xl font-bold text-primary mb-1"
+          >
+            Folio Admin
+          </h1>
+          <p className="text-muted-foreground text-sm">
+            Content management portal
+          </p>
+        </div>
+        <div className="bg-card backdrop-blur-sm border border-background-foreground rounded-2xl p-8">
+          {children}
+        </div>
+        <p className="text-center text-xs text-muted-foreground mt-6">
+          Restricted access. Authorized personnel only.
+        </p>
       </div>
-
-      {/* Heading */}
-      <h1 className="text-text-primary text-2xl font-bold font-serif mb-1">
-        Admin
-      </h1>
-      <p className="text-text-secondary text-sm mb-7">
-        Content management portal
-      </p>
-      <Outlet />
-      <p className="text-text-secondary text-sm mt-6">
-        Restricted access. Authorized personnel only.
-      </p>
     </div>
   );
 }
