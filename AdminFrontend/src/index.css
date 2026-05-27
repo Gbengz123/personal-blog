@@ -5,6 +5,8 @@
 ========================= */
 :root {
   --background: 246 244 241;
+  --background-hover: ;
+  --background-active: ;
   --surface: 255 255 255;
   --sidebar: 241 238 234;
   --border-default: 231 225 218;

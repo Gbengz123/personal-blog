@@ -6,22 +6,34 @@ import EditPost from './pages/dashboard/posts/EditPost';
 import Comments from './pages/dashboard/comments/Comments';
 import Login from './pages/auth/Login';
 import AuthLayout from './layouts/AuthLayout';
+import App from './app/App';
+import ProtectedRoute from './components/auth/ProtetedRoute';
 
 const routes: RouteObject[] = [
   {
     path: '/',
-    element: <DashboardLayout />,
+    element: <App />,
     children: [
-      { path: 'posts/:id', index: true, element: <Posts /> },
-      { path: 'create-post', element: <CreatePost /> },
-      { path: 'edit-post/:id', element: <EditPost /> },
-      { path: 'comments', element: <Comments /> },
+      {
+        path: '',
+        element: (
+          <ProtectedRoute>
+            <DashboardLayout />
+          </ProtectedRoute>
+        ),
+        children: [
+          { path: 'posts/', index: true, element: <Posts /> },
+          { path: 'create-post', element: <CreatePost /> },
+          { path: 'edit-post/:id', element: <EditPost /> },
+          { path: 'comments', element: <Comments /> },
+        ],
+      },
+      {
+        path: '/login',
+        element: <AuthLayout />,
+        children: [{ path: '', index: true, element: <Login /> }],
+      },
     ],
-  },
-  {
-    path: '/login',
-    element: <AuthLayout />,
-    children: [{ path: '', index: true, element: <Login /> }],
   },
 ];
 
