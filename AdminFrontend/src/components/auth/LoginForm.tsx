@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { useAuth } from '../../context/auth/AuthContext';
-import { useNavigate, Navigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 
 function LoginForm() {
   const { login, user } = useAuth();
   const [formError, setFormError] = useState<string>('');
-  const navigate = useNavigate();
 
   if (user) {
     return <Navigate to="/" replace />;
@@ -38,7 +37,6 @@ function LoginForm() {
       const data = await res.json();
 
       login(data.token, data.user);
-      navigate('/');
     } catch (error) {
       if (error instanceof Error) {
         //

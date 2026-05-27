@@ -12,6 +12,7 @@ import {
   ChevronRight,
   ChevronLeft,
 } from 'lucide-react';
+import { useAuth } from '../../context/auth/AuthContext';
 
 interface AdminSidebarProps {
   collapsed: boolean;
@@ -48,6 +49,8 @@ function DashboardSidebar({
     },
   ];
   const bottom = [{ label: 'Settings', icon: <Settings size={18} /> }];
+
+  const { logout } = useAuth();
 
   return (
     <aside
@@ -139,6 +142,7 @@ function DashboardSidebar({
           </button>
         ))}
         <button
+          onClick={() => logout()}
           className={cn(
             'w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 transition-all cursor-pointer',
             collapsed && 'justify-center'

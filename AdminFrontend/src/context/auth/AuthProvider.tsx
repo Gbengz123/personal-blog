@@ -2,8 +2,10 @@ import { useState } from 'react';
 import type { User } from '../../types';
 import { AuthContext } from './AuthContext';
 import getStoredUser from '../../utils/getStoredUser';
+import { useNavigate } from 'react-router-dom';
 
 function AuthProvider({ children }: { children: React.ReactNode }) {
+  const navigate = useNavigate();
   const [token, setToken] = useState<string | null>(() =>
     localStorage.getItem('token')
   );
@@ -18,6 +20,7 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
 
     setToken(token);
     setUser(user);
+    navigate('/');
   }
 
   // Logout function that clears token and user from localStorage and updates state
@@ -27,6 +30,7 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
 
     setToken(null);
     setUser(null);
+    navigate('/login');
   }
 
   return (
