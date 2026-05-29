@@ -3,6 +3,9 @@ import type { Theme } from '../../utils/theme';
 import type { Dispatch } from 'react';
 import { Menu } from 'lucide-react';
 import Avatar from '../ui/Avatar';
+import { useAuth } from '../../context/auth/AuthContext';
+import getInitials from '../../utils/getInitials';
+import type { Admin } from '../../types';
 
 interface DashboardTopBarProps {
   theme: Theme;
@@ -15,6 +18,9 @@ function DashBoardTopbar({
   setTheme,
   SetMobileMenuOpen,
 }: DashboardTopBarProps) {
+  const { user } = useAuth();
+  const admin = user as Admin;
+
   return (
     <header className="h-16 bg-background border-b border-border flex items-center px-6 gap-4 shrink-0">
       <div className="flex-1 flex gap-2">
@@ -38,9 +44,15 @@ function DashBoardTopbar({
           {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
         </button>
         <div className="hidden md:flex items-center gap-2 pl-2 border-l border-border ml-1">
-          <Avatar initials="DC" size="sm" color="accent" />
+          <Avatar
+            initials={getInitials(admin.fullName)}
+            size="sm"
+            color="accent"
+          />
           <div className="hidden sm:block">
-            <p className="text-xs font-semibold text-foreground">Sarah Chen</p>
+            <p className="text-xs font-semibold text-foreground">
+              {admin.fullName}
+            </p>
             <p className="text-xs text-muted-foreground">Administrator</p>
           </div>
         </div>

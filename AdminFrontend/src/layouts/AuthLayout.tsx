@@ -31,7 +31,7 @@ function AuthLayout({ children }: { children: React.ReactNode }) {
             style={{ fontFamily: 'var(--font-serif)' }}
             className="text-2xl font-bold text-primary mb-1"
           >
-            Folio Admin
+            DBlog Admin
           </h1>
           <p className="text-muted-foreground text-sm">
             Content management portal

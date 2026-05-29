@@ -55,7 +55,7 @@ function DashboardSidebar({
   return (
     <aside
       className={cn(
-        'bg-sidebar border-r border-sidebar-border flex flex-col shrink-0 transition-all duration-300',
+        'bg-sidebar h-screen border-r border-sidebar-border flex flex-col shrink-0 transition-all duration-300',
         collapsed ? 'w-16' : 'w-56'
       )}
     >
@@ -75,7 +75,7 @@ function DashboardSidebar({
               style={{ fontFamily: 'var(--font-serif)' }}
               className="text-sm font-bold text-sidebar-foreground"
             >
-              Folio
+              DBlog
             </div>
             <div className="text-xs text-sidebar-foreground/40">
               Admin Panel

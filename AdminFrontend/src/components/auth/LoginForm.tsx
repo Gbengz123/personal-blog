@@ -77,7 +77,7 @@ function LoginForm() {
         )}
         <input
           type="email"
-          placeholder="admin@folio.com"
+          placeholder="admin@DBlog.com"
           name="email"
           autoComplete="email"
           required

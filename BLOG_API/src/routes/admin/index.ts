@@ -3,9 +3,12 @@ import postsRouter from './admin.posts.routes.js';
 import authRouter from './admin.auth.routes.js';
 import commentsRouter from './admin.comments.routes.js';
 import requireAuth from '../../middleware/requireAuth.js';
+import * as adminController from '../../controllers/admin.controller.js';
+import asyncHandler from '../../middleware/aynchHandler.js';
 
 const adminRouter = Router();
 
+adminRouter.get('/:id', requireAuth, asyncHandler(adminController.getAdmin));
 adminRouter.use('/posts', requireAuth, postsRouter);
 adminRouter.use('/:postId/comments', requireAuth, commentsRouter);
 adminRouter.use('/auth', authRouter);
