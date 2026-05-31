@@ -37,8 +37,14 @@ model Post {
   comments  Comments[]
   published Boolean    @default(false)
   createdAt DateTime   @default(now())
+  views     Int        @default(0)
 }
-
+model PostView {
+  id        Int      @id @default(autoincrement())
+  postId    Int
+  ip        String
+  createdAt DateTime @default(now())
+}
 model Comments {
   id         Int      @id @default(autoincrement())
   content    String
@@ -48,6 +54,7 @@ model Comments {
   userId     Int?
   guest_name String?
   createdAt  DateTime @default(now())
+  reviewed   Boolean  @default(false)
 
   @@index([postId])
   @@index([userId])

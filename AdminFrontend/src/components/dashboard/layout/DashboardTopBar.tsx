@@ -1,11 +1,11 @@
 import { Bell, Moon, Sun } from 'lucide-react';
-import type { Theme } from '../../utils/theme';
+import type { Theme } from '../../../utils/theme';
 import type { Dispatch } from 'react';
 import { Menu } from 'lucide-react';
-import Avatar from '../ui/Avatar';
-import { useAuth } from '../../context/auth/AuthContext';
-import getInitials from '../../utils/getInitials';
-import type { Admin } from '../../types';
+import Avatar from '../../ui/Avatar';
+import { useAuth } from '../../../context/auth/AuthContext';
+import getInitials from '../../../utils/getInitials';
+import type { Admin } from '../../../types';
 
 interface DashboardTopBarProps {
   theme: Theme;

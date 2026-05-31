@@ -1,4 +1,4 @@
-import { cn } from '../../utils/cn';
+import { cn } from '../../../utils/cn';
 import { NavLink } from 'react-router-dom';
 import type { Dispatch } from 'react';
 import {
@@ -12,7 +12,7 @@ import {
   ChevronRight,
   ChevronLeft,
 } from 'lucide-react';
-import { useAuth } from '../../context/auth/AuthContext';
+import { useAuth } from '../../../context/auth/AuthContext';
 
 interface AdminSidebarProps {
   collapsed: boolean;

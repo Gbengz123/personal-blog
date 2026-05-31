@@ -20,18 +20,28 @@ passport.use(
           exp: ...
         }
       */
+      
+      let account;
+      
+      if (payload.role === 'admin') {
+        account = await prisma.admin.findUnique({
+          where: {
+            id: payload.id,
+          },
+        });
+      } else {
+        account = await prisma.user.findUnique({
+          where: {
+            id: payload.id,
+          },
+        });
+      }
 
-      const user = await prisma.user.findUnique({
-        where: {
-          id: payload.id,
-        },
-      });
-
-      if (!user) {
+      if (!account) {
         return done(null, false, { message: "User no longer exists" });
       }
 
-      return done(null, user);
+      return done(null, account);
     } catch (error) {
       return done(error, false);
     }

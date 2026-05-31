@@ -1,7 +1,7 @@
-import AuthLayout from '../layouts/AuthLayout';
+import AuthLayout from '../../layouts/AuthLayout';
 import { Outlet } from 'react-router-dom';
 
-function Login() {
+function AuthPage() {
   return (
     <AuthLayout>
       <Outlet />
@@ -9,4 +9,4 @@ function Login() {
   );
 }
 
-export default Login;
+export default AuthPage;

@@ -40,7 +40,14 @@ export async function getPosts(req: Request, res: Response) {
 
 export async function getPostById(req: Request, res: Response) {
   const { id } = req.params;
-  const post = await postService.getPostById(Number(id));
+  const post = await postService.getPostById(Number(id)); 
+
+  // Get the client's IP address from the request headers or socket
+  const ip =
+  req.headers["x-forwarded-for"] ||
+  req.socket.remoteAddress;
+
+  if (!req.originalUrl.includes('admin')) postService.updateView(String(ip), Number(id));
 
   if (!post) {
     return res.status(404).json({ message: 'Post not found' });

@@ -1,6 +1,6 @@
 import { useOutletContext } from 'react-router-dom';
-import DashboardTopBar from '../components/layout/DashboardTopBar';
-import DashboardSidebar from '../components/layout/DashboardSideBar';
+import DashboardTopBar from '../components/dashboard/layout/DashboardTopBar';
+import DashboardSidebar from '../components/dashboard/layout/DashboardSideBar';
 import { cn } from '../utils/cn';
 import { useState } from 'react';
 import type { AppOutletContext } from '../app/App';

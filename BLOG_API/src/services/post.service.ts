@@ -104,6 +104,40 @@ export async function updatePost(
   return post;
 }
 
+export async function updateView(ip: string, postId: number): Promise<void> {
+  // check for existing view from the same IP for the same post within 30 min window
+  const existingView = await prisma.postView.findFirst({
+    where: {
+      postId,
+      ip: ip,
+      createdAt: {
+        gte: new Date(Date.now() - 1000 * 60 * 30), // 30 min window
+      },
+    },
+  });
+
+  // if no existing view, create a new view record and increment the post's view count
+  if (!existingView) {
+    await prisma.$transaction([
+      prisma.postView.create({
+        data: {
+          postId,
+          ip: String(ip),
+        },
+      }),
+
+      prisma.post.update({
+        where: { id: postId },
+        data: {
+          views: {
+            increment: 1,
+          },
+        },
+      }),
+    ]);
+  }
+}
+
 export async function deletePost(id: number): Promise<Post | null> {
   const post = await prisma.post.delete({
     where: {
