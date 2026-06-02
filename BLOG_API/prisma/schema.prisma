@@ -41,8 +41,8 @@ model Post {
 
   categoryId Int?
   category   Category? @relation(fields: [categoryId], references: [id])
-  
-  Tags       String[]
+
+  tags       String[]
 }
 
 model Category {
