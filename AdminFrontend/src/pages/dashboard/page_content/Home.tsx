@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { getDashboard } from '../../../utils/fetch/getDashboard';
 import { useAuth } from '../../../context/auth/AuthContext';
 import type { Admin } from '../../../types';
 import Stats from '../../../components/dashboard/ui/home/Stats';
 import RecentPosts from '../../../components/dashboard/ui/home/RecentPosts';
 import Activity from '../../../components/dashboard/ui/home/Activity';
 import QuickAction from '../../../components/dashboard/ui/home/QuickAction';
+import type { DashboardData } from '../../../types';
+import fetchData from '../../../utils/fetchData';
 
 function Home() {
   const { token, user } = useAuth();
@@ -13,7 +14,7 @@ function Home() {
 
   const { data, isPending, error } = useQuery({
     queryKey: ['dashboard', token],
-    queryFn: () => getDashboard(token),
+    queryFn: () => fetchData<DashboardData>('dashboard', token),
     enabled: true,
   });
 
