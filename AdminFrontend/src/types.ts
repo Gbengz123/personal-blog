@@ -34,3 +34,21 @@ export interface DashboardData {
   stats: Stats;
   recentPosts: RecentPost[];
 }
+
+export type PostsQuery = {
+  published?: boolean | undefined;
+  search?: string;
+  page?: number;
+  limit?: number;
+};
+
+export type Post = {
+  id: number;
+  title: string;
+  published: boolean;
+  views: number;
+  createdAt: string;
+  tags: string[];
+};
+
+export type PostWithCount = { posts: Post[]; postsCount: number };
