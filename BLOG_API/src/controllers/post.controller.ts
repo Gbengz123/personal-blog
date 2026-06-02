@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import * as postService from '../services/post.service.js';
 import {
+  GetPostsCountOptions,
   GetPostsOptions,
   SortField,
   allowedSortFields,
@@ -20,10 +21,12 @@ export async function getPosts(req: Request, res: Response) {
   // number of records to skip for pagination, calculated based on page number and limit
   const skip: number | undefined = limit && page ? (page - 1) * limit : undefined;
 
-  const options: GetPostsOptions = {
+  const getPostsoptions: GetPostsOptions = {
     published: req.query.published ? req.query.published === 'true' : undefined,
 
     search: req.query.search as string,
+
+    comments: req.query.comments === 'true',
 
     orderBy: {
       field: sortField,
@@ -34,8 +37,22 @@ export async function getPosts(req: Request, res: Response) {
     limit: limit,
   };
 
-  const posts = await postService.getPosts(options);
-  res.json(posts);
+  const getPostsCountOptions: GetPostsCountOptions = {
+    published: req.query.published ? req.query.published === 'true' : undefined,
+
+    search: req.query.search as string,
+  }
+
+  const posts = await postService.getPosts(getPostsoptions);
+
+  const includeCount = req.query.count === 'true';
+
+  res.json({
+    posts,
+    ...(includeCount && {
+      postsCount: await postService.getPostsCount(getPostsCountOptions),
+    }),
+  });
 }
 
 export async function getPostById(req: Request, res: Response) {

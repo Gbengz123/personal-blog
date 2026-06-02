@@ -8,12 +8,17 @@ export type SortField = (typeof allowedSortFields)[number];
 export interface GetPostsOptions {
   published?: boolean;
   search?: string;
+  comments?: boolean;
   orderBy?: {
     field: SortField;
     direction: 'asc' | 'desc';
   };
   skip?: number;
   limit?: number;
+}
+export interface GetPostsCountOptions {
+  published?: boolean;
+  search?: string;
 }
 interface CreatePostOptions {
   title: string;
@@ -57,8 +62,16 @@ export async function getPosts(
         }
       : undefined,
 
-    include: {
-      comments: true,
+    select: {
+      id: true,
+      title: true,
+      content: options?.comments ? true : false,
+      published: true,
+      views: true,
+      createdAt: true,
+      tags: true,
+      categoryId: true,
+      comments: options?.comments ? true : false,
     },
   });
 
@@ -102,6 +115,32 @@ export async function updatePost(
   });
 
   return post;
+}
+
+export async function getPostsCount(options: GetPostsCountOptions): Promise<number> {
+  const count = await prisma.post.count({
+    where: {
+      published: options?.published,
+
+      OR: options?.search
+        ? [
+            {
+              title: {
+                contains: options.search,
+                mode: 'insensitive',
+              },
+            },
+            {
+              content: {
+                contains: options.search,
+                mode: 'insensitive',
+              },
+            },
+          ]
+        : undefined,
+    },
+  });
+  return count;
 }
 
 export async function updateView(ip: string, postId: number): Promise<void> {
