@@ -43,7 +43,7 @@ function RecentPosts({ recent }: RecentPostsProps) {
             </div>
             <div className="flex items-center gap-1">
               <Link
-                to={`/posts/${p.id}`}
+                to={`/edit-post/${p.id}`}
                 className="w-8 h-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer"
               >
                 <Edit2 size={14} />

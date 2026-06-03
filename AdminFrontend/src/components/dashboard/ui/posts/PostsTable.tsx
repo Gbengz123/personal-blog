@@ -10,7 +10,7 @@ import { Link } from 'react-router-dom';
 import { Edit2, Trash2, MoreHorizontal, Eye } from 'lucide-react';
 import StatusBadge from '../../../ui/StatusBadge';
 import type React from 'react';
-import Pagination from './Pagination';
+import Pagination from '../../../ui/Pagination';
 
 interface PostsTableProps {
   setPage: React.Dispatch<React.SetStateAction<number>>;
@@ -127,7 +127,7 @@ function PostsTable({ searchInput, filter, page, setPage }: PostsTableProps) {
                 </td>
                 <td className="px-5 py-4">
                   <div className="flex items-center justify-end gap-1">
-                    <Link to={`/posts/${post.id}`}>
+                    <Link to={`/edit-post/${post.id}`}>
                       <button
                         className="w-8 h-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer"
                         title="Edit"

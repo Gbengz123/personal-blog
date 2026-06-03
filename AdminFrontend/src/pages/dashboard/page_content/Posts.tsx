@@ -6,7 +6,7 @@ import Button from '../../../components/ui/Button';
 import PostsTable from '../../../components/dashboard/ui/posts/PostsTable';
 
 const FILTERS = ['all', 'published', 'draft'] as const;
-type Filter = (typeof FILTERS)[number];
+export type Filter = (typeof FILTERS)[number];
 
 function Posts() {
   const [searchInput, setSearchInput] = useState('');
