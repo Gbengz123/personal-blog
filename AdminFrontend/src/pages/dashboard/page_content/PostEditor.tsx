@@ -9,7 +9,7 @@ import fetchData from '../../../utils/fetchData';
 import type { Categories, Post } from '../../../types';
 
 function PostEditor({ mode }: { mode: 'create' | 'edit' }) {
-  const { token } = useAuth();
+  const { token, logout } = useAuth();
 
   const fetchedPost: Post = {
     title: 'The Case Against Clever Code',
@@ -59,7 +59,7 @@ function PostEditor({ mode }: { mode: 'create' | 'edit' }) {
     isFetching,
   } = useQuery({
     queryKey: ['categories', token],
-    queryFn: () => fetchData<Categories>('posts/categories', token),
+    queryFn: () => fetchData<Categories>('posts/categories', logout, token),
     staleTime: 1000 * 60 * 10, // 10 min cache
   });
 

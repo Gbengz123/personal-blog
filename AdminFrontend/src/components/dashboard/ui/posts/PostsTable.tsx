@@ -30,7 +30,7 @@ function PostsTable({ searchInput, filter, page, setPage }: PostsTableProps) {
       filter === 'all' ? undefined : filter === 'published' ? true : false,
   };
 
-  const { token } = useAuth();
+  const { token, logout } = useAuth();
 
   const { data, isLoading, error } = useQuery({
     queryKey: [
@@ -46,6 +46,7 @@ function PostsTable({ searchInput, filter, page, setPage }: PostsTableProps) {
       console.log(query);
       return fetchData<PostWithCount>(
         `posts?${query}&comments=false&count=true`,
+        logout,
         token
       );
     },

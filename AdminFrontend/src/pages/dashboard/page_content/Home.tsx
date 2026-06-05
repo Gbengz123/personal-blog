@@ -9,12 +9,12 @@ import type { DashboardData } from '../../../types';
 import fetchData from '../../../utils/fetchData';
 
 function Home() {
-  const { token, user } = useAuth();
+  const { token, user, logout } = useAuth();
   const admin = user as Admin;
 
   const { data, isPending, error } = useQuery({
     queryKey: ['dashboard', token],
-    queryFn: () => fetchData<DashboardData>('dashboard', token),
+    queryFn: () => fetchData<DashboardData>('dashboard', logout, token),
     enabled: true,
   });
 
