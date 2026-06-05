@@ -14,6 +14,7 @@ postsRouter.post(
   [...postValidationRules, validateRequest],
   asyncHandler(postController.createPost)
 );
+postsRouter.get('/categories', asyncHandler(postController.getCategories));
 postsRouter.get('/:id', asyncHandler(postController.getPostById));
 postsRouter.put(
   '/:id',
@@ -21,5 +22,6 @@ postsRouter.put(
   asyncHandler(postController.updatePost)
 );
 postsRouter.delete('/:id', asyncHandler(postController.deletePost));
+
 
 export default postsRouter;

@@ -1,3 +1,5 @@
+import type { JSONContent } from '@tiptap/react';
+
 // Shared types between componenets and context
 export type Admin = {
   id: number;
@@ -43,12 +45,19 @@ export type PostsQuery = {
 };
 
 export type Post = {
-  id: number;
+  id?: number;
   title: string;
   published: boolean;
-  views: number;
+  content?: JSONContent;
+  views?: number;
   createdAt: string;
-  tags: string[];
+  category?: string;
+  tags?: string[];
 };
 
 export type PostWithCount = { posts: Post[]; postsCount: number };
+
+export type Categories = {
+  id: number;
+  name: string;
+}[];

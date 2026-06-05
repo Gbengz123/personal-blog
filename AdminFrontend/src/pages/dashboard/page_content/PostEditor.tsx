@@ -3,21 +3,65 @@ import { ArrowLeft, CheckCircle, Globe, Tag, X } from 'lucide-react';
 import Button from '../../../components/ui/Button';
 import { Link } from 'react-router-dom';
 import Editor from '../../../components/dashboard/ui/post_editor/Editor';
-
-const post = {
-  title: 'The Case Against Clever Code',
-  content:
-    "Every developer has encountered code so clever it becomes a puzzle. But cleverness in code is rarely a virtue. Here's why readable code always wins in the long run.\n\nWhen we talk about readability, we're really talking about the ability to hold code's intent in working memory without strain. Clean code communicates its purpose at a glance; clever code demands that you decode it.\n\nConsider a function that uses a bitmask to encode three boolean states into a single integer. It's compact and fast. It's also a cognitive hazard. Every reader must reconstruct the intent from the implementation rather than reading it directly.",
-  tags: ['Engineering', 'Best Practices', 'Code Quality'],
-  category: 'Engineering',
-};
+import { useAuth } from '../../../context/auth/AuthContext';
+import { useQuery } from '@tanstack/react-query';
+import fetchData from '../../../utils/fetchData';
+import type { Categories, Post } from '../../../types';
 
 function PostEditor({ mode }: { mode: 'create' | 'edit' }) {
-  const editPost = mode === 'edit' ? post : null;
+  const { token } = useAuth();
 
-  const [tags, setTags] = useState(editPost?.tags.join(', ') || '');
-  const [category, setCategory] = useState(editPost?.category || 'Engineering');
+  const fetchedPost: Post = {
+    title: 'The Case Against Clever Code',
+    published: true,
+    content: {
+      type: 'doc',
+      content: [
+        {
+          type: 'heading',
+          attrs: { level: 1 },
+          content: [{ type: 'text', text: 'Getting Started with React' }],
+        },
+        {
+          type: 'paragraph',
+          content: [
+            {
+              type: 'text',
+              text: 'React helps developers build interactive user interfaces using reusable components.',
+            },
+          ],
+        },
+      ],
+    },
+    tags: ['Engineering', 'Best Practices', 'Code Quality'],
+    category: 'Engineering',
+    createdAt: '',
+  };
+
+  const [post, setPost] = useState<Post>(
+    mode === 'edit'
+      ? fetchedPost
+      : ({
+          title: '',
+          published: false,
+          content: {},
+          tags: [],
+          category: '',
+          createdAt: '',
+        } as Post)
+  );
+
   const [saved, setSaved] = useState(false);
+
+  const {
+    data: categories,
+    isPending,
+    isFetching,
+  } = useQuery({
+    queryKey: ['categories', token],
+    queryFn: () => fetchData<Categories>('posts/categories', token),
+    staleTime: 1000 * 60 * 10, // 10 min cache
+  });
 
   return (
     <div className="p-6 max-w-5xl mx-auto space-y-6">
@@ -65,7 +109,7 @@ function PostEditor({ mode }: { mode: 'create' | 'edit' }) {
 
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Editor */}
-        <Editor editPost={editPost} mode={mode} />
+        <Editor mode={mode} post={post} setPost={setPost} />
 
         {/* Sidebar */}
         <div className="space-y-4">
@@ -77,32 +121,31 @@ function PostEditor({ mode }: { mode: 'create' | 'edit' }) {
             <div className="space-y-3">
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-medium text-muted-foreground">
-                  Status
-                </label>
-                <select className="bg-input-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 cursor-pointer">
-                  <option>Draft</option>
-                  <option>Published</option>
-                  <option>Scheduled</option>
-                </select>
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium text-muted-foreground">
                   Category
                 </label>
                 <select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
+                  value={post.category}
+                  disabled={isPending || isFetching}
+                  onChange={(e) =>
+                    setPost({ ...post, category: e.target.value })
+                  }
                   className="bg-input-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 cursor-pointer"
                 >
-                  {[
-                    'Engineering',
-                    'Design',
-                    'Career',
-                    'Productivity',
-                    'Culture',
-                  ].map((c) => (
-                    <option key={c}>{c}</option>
-                  ))}
+                  {isPending ? (
+                    <option value="">Loading categories...</option>
+                  ) : (
+                    <>
+                      <option value="" disabled>
+                        Select category
+                      </option>
+
+                      {categories.map((c) => (
+                        <option key={c.id} value={String(c.id)}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </>
+                  )}
                 </select>
               </div>
             </div>
@@ -117,23 +160,24 @@ function PostEditor({ mode }: { mode: 'create' | 'edit' }) {
             <input
               type="text"
               placeholder="Engineering, Best Practices..."
-              value={tags}
-              onChange={(e) => setTags(e.target.value)}
+              value={post.tags}
+              onChange={(e) =>
+                setPost({
+                  ...post,
+                  tags: e.target.value.split(',').map((t) => t.trim()),
+                })
+              }
               className="w-full bg-input-background border border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 focus:border-accent transition-all"
             />
             <div className="flex flex-wrap gap-1.5">
-              {tags
-                .split(',')
-                .map((t) => t.trim())
-                .filter(Boolean)
-                .map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs bg-secondary text-muted-foreground px-2 py-1 rounded-full"
-                  >
-                    {tag}
-                  </span>
-                ))}
+              {post.tags.filter(Boolean).map((tag) => (
+                <span
+                  key={tag}
+                  className="text-xs bg-secondary text-muted-foreground px-2 py-1 rounded-full"
+                >
+                  {tag}
+                </span>
+              ))}
             </div>
           </div>
 
@@ -144,15 +188,16 @@ function PostEditor({ mode }: { mode: 'create' | 'edit' }) {
             </h3>
             <div className="rounded-lg bg-secondary/50 p-3 text-xs space-y-1">
               <p className="text-blue-600 dark:text-blue-400 font-medium truncate">
-                {'Post Title'}
+                {post.title || 'Post Title'}
               </p>
-              {/* <p className="text-green-700 dark:text-green-400">
+              <p className="text-green-700 dark:text-green-400">
                 folio.blog/posts/
-                {title.toLowerCase().replace(/\s+/g, '-').slice(0, 40) ||
+                {post.title.toLowerCase().replace(/\s+/g, '-').slice(0, 40) ||
                   'post-url'}
               </p>
-              <p className="text-muted-foreground line-clamp-2">
-                {content.slice(0, 120) || 'Post excerpt will appear here...'}
+              {/* <p className="text-muted-foreground line-clamp-2">
+                {post.content.slice(0, 120) ||
+                  'Post excerpt will appear here...'}
               </p> */}
             </div>
           </div>

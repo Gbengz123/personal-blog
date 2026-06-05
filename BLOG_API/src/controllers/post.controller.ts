@@ -79,7 +79,7 @@ export async function createPost(req: Request, res: Response) {
   const post = await postService.createPost({
     title,
     content,
-    published: req.body.published === 'true',
+    published: req.body.published === 'true', 
   });
 
   res.status(201).json(post);
@@ -111,4 +111,10 @@ export async function deletePost(req: Request, res: Response) {
   }
 
   res.status(204).send();
+}
+
+export async function getCategories(req: Request, res: Response) {
+  const categories = await postService.getCategories();
+
+  res.json(categories);
 }

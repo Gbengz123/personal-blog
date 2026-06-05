@@ -24,8 +24,14 @@ const routes: RouteObject[] = [
         children: [
           { index: true, element: <Home /> },
           { path: 'posts', element: <Posts /> },
-          { path: 'create-post', element: <PostEditor mode={'create'} /> },
-          { path: 'edit-post/:id', element: <PostEditor mode={'edit'} /> },
+          {
+            path: 'create-post',
+            element: <PostEditor mode={'create'} key={'create'} />,
+          },
+          {
+            path: 'edit-post/:id',
+            element: <PostEditor mode={'edit'} key={'edit'} />,
+          },
           { path: 'comments', element: <Comments /> },
         ],
       },

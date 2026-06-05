@@ -2,13 +2,14 @@ import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
 import ToolBar from './ToolBar';
+import type { Post } from '../../../../types';
 
 interface RichTextEditorProps {
-  value: string;
-  onChange: (value: string) => void;
+  post: Post;
+  setPost: React.Dispatch<React.SetStateAction<Post>>;
 }
 
-function RichTextEditor({ value, onChange }: RichTextEditorProps) {
+function RichTextEditor({ post, setPost }: RichTextEditorProps) {
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -16,9 +17,9 @@ function RichTextEditor({ value, onChange }: RichTextEditorProps) {
         placeholder: 'Write your story here...',
       }),
     ],
-    content: value,
+    content: post.content,
     onUpdate: ({ editor }) => {
-      onChange(editor.getHTML());
+      setPost((prev) => ({ ...prev, content: editor.getJSON() }));
     },
   });
 

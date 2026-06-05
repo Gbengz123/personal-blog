@@ -1,16 +1,12 @@
-import { useState } from 'react';
+import type { Post } from '../../../../types';
 import RichTextEditor from './RichtextEditor';
-
-function Editor({
-  editPost,
-  mode,
-}: {
-  editPost?: any;
+interface EditorProps {
   mode: 'edit' | 'create';
-}) {
-  const [content, setContent] = useState('');
-  const [title, setTitle] = useState(editPost?.title || '');
+  post: Post;
+  setPost: React.Dispatch<React.SetStateAction<Post>>;
+}
 
+function Editor({ mode, post, setPost }: EditorProps) {
   return (
     <div className="lg:col-span-2 space-y-4">
       {/* Title */}
@@ -18,15 +14,17 @@ function Editor({
         <input
           type="text"
           placeholder="Post title..."
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          value={post.title}
+          onChange={(e) =>
+            setPost((prev) => ({ ...prev, title: e.target.value }))
+          }
           style={{ fontFamily: 'var(--font-serif)' }}
           className="w-full text-2xl sm:text-3xl font-bold bg-transparent border-none outline-none text-foreground placeholder:text-muted-foreground/50 leading-tight"
         />
         <div className="mt-3 pt-3 border-t border-border text-xs text-muted-foreground flex items-center gap-3">
           <span>
-            {title.length > 0
-              ? `${(title.split(' ').filter(Boolean).length * 1.5) | 0} min read (est.)`
+            {post.title.length > 0
+              ? `${(post.title.split(' ').filter(Boolean).length * 1.5) | 0} min read (est.)`
               : 'Start typing...'}
           </span>
           {mode === 'edit' && (
@@ -39,7 +37,7 @@ function Editor({
       </div>
 
       {/* Rich Text Editor */}
-      <RichTextEditor value={content} onChange={setContent} />
+      <RichTextEditor post={post} setPost={setPost} />
     </div>
   );
 }

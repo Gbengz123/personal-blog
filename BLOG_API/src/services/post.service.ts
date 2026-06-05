@@ -186,3 +186,14 @@ export async function deletePost(id: number): Promise<Post | null> {
 
   return post;
 }
+
+export async function getCategories(): Promise<{ id: number; name: string }[]> {
+  const categories = await prisma.category.findMany({
+    select: {
+      id: true,
+      name: true,
+    },
+  });
+
+  return categories;
+}
