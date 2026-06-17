@@ -31,18 +31,19 @@ model Admin {
 }
 
 model Post {
-  id        Int        @id @default(autoincrement())
-  title     String
-  content   String
-  comments  Comments[]
-  published Boolean    @default(false)
-  createdAt DateTime   @default(now())
-  views     Int        @default(0)
+  id          Int        @id @default(autoincrement())
+  title       String
+  comments    Comments[]
+  content     Json       @default("{}")
+  contentText String     @default("")
+  published   Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  views       Int        @default(0)
 
   categoryId Int?
   category   Category? @relation(fields: [categoryId], references: [id])
 
-  tags       String[]
+  tags String[]
 }
 
 model Category {
