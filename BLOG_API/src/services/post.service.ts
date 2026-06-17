@@ -1,7 +1,9 @@
 import prisma from '../db/db.js';
 import { Post, Comments } from '@prisma/client';
+import { SavePost } from '../zodSchemas/post.schema.js';
+import { InputJsonValue } from '@prisma/client/runtime/library';
 
-type PostwithComment = Post & { comments: Comments[] };
+type PostwithComment = Omit<Post, 'contentText'> & { comments: Comments[] };
 
 export const allowedSortFields = ['createdAt', 'title', 'id'] as const;
 export type SortField = (typeof allowedSortFields)[number];
@@ -20,11 +22,6 @@ export interface GetPostsCountOptions {
   published?: boolean;
   search?: string;
 }
-interface CreatePostOptions {
-  title: string;
-  content: string;
-  published?: boolean;
-}
 
 export async function getPosts(
   options?: GetPostsOptions
@@ -42,7 +39,7 @@ export async function getPosts(
               },
             },
             {
-              content: {
+              contentText: {
                 contains: options.search,
                 mode: 'insensitive',
               },
@@ -66,6 +63,7 @@ export async function getPosts(
       id: true,
       title: true,
       content: options?.comments ? true : false,
+      contentText: false,
       published: true,
       views: true,
       createdAt: true,
@@ -88,12 +86,35 @@ export async function getPostById(id: number): Promise<Post | null> {
   return post;
 }
 
-export async function createPost(options: CreatePostOptions): Promise<Post> {
+// for editing a post, we need to get the post data without the comments and contentText
+export async function getSavePostData(id: number): Promise<SavePost | null> {
+  const post = await prisma.post.findUnique({
+    where: {
+      id: id,
+    },
+    select: {
+      id: true,
+      title: true,
+      content: true,
+      published: true,
+      tags: true,
+      categoryId: true,
+      contentText: true,
+    },
+  });
+
+  return post;
+}
+
+export async function createPost(options: SavePost): Promise<Post> {
   const post = await prisma.post.create({
     data: {
       title: options.title,
-      content: options.content,
-      published: options.published || false,
+      content: options.content as InputJsonValue,
+      published: options.published,
+      tags: options.tags,
+      categoryId: options.categoryId,
+      contentText: options.contentText,
     },
   });
 
@@ -102,7 +123,7 @@ export async function createPost(options: CreatePostOptions): Promise<Post> {
 
 export async function updatePost(
   id: number,
-  options: Partial<CreatePostOptions>
+  options: SavePost
 ): Promise<Post | null> {
   const post = await prisma.post.update({
     where: {
@@ -110,14 +131,20 @@ export async function updatePost(
     },
     data: {
       title: options.title,
-      content: options.content,
+      content: options.content as InputJsonValue,
+      published: options.published,
+      tags: options.tags,
+      categoryId: options.categoryId,
+      contentText: options.contentText,
     },
   });
 
   return post;
 }
 
-export async function getPostsCount(options: GetPostsCountOptions): Promise<number> {
+export async function getPostsCount(
+  options: GetPostsCountOptions
+): Promise<number> {
   const count = await prisma.post.count({
     where: {
       published: options?.published,
@@ -131,7 +158,7 @@ export async function getPostsCount(options: GetPostsCountOptions): Promise<numb
               },
             },
             {
-              content: {
+              contentText: {
                 contains: options.search,
                 mode: 'insensitive',
               },

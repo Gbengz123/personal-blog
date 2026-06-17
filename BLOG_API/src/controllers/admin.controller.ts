@@ -8,6 +8,7 @@ export async function getAdmin({
 
   if (!admin) {
     return res.status(404).json({
+      type: 'api',
       message: 'Admin not found',
     });
   }

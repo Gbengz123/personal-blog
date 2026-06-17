@@ -22,7 +22,7 @@ app.use('/api/admin', adminRouter);
 app.use('/api/', userRouter);
 
 app.use((req, res) => {
-  res.status(404).json({ error: 'Page Not found' });
+  res.status(404).json({type:'api', message: 'Resource Not found' });
 });
 
 app.use(errorHandler);

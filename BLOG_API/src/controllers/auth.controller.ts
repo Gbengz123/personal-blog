@@ -35,6 +35,7 @@ export function authenticateUser(role: Role) {
 
     if (!account) {
       return res.status(401).json({
+        type: 'api-authentication',
         message: 'Invalid email',
       });
     }
@@ -43,6 +44,7 @@ export function authenticateUser(role: Role) {
 
     if (!valid) {
       return res.status(401).json({
+        type: 'api-authentication',
         message: 'Incorrect password',
       });
     }
