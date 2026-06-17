@@ -1,0 +1,94 @@
+import { cva } from 'class-variance-authority';
+import {
+  AlertCircle,
+  AlertTriangle,
+  Info,
+  X,
+  CircleCheckBig,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { cn } from '../../utils/cn';
+
+const bannerVariants = cva(
+  [
+    'flex items-center gap-3',
+    'border rounded-lg',
+    'px-4 py-3.5',
+    'w-full sm:w-[350px]',
+  ],
+  {
+    variants: {
+      variant: {
+        default: 'bg-muted text-foreground',
+        success: 'bg-success-background text-success',
+        warning: 'bg-warning-background text-warning',
+        destructive: 'bg-destructive-background text-destructive',
+        info: 'bg-info-background text-info',
+      },
+    },
+    defaultVariants: {
+      variant: 'default',
+    },
+  }
+);
+
+const iconVariants = cva('shrink-0', {
+  variants: {
+    variant: {
+      default: 'text-foreground',
+      success: 'text-success',
+      warning: 'text-warning',
+      destructive: 'text-destructive',
+      info: 'text-info',
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+});
+
+type BannerVariant = 'default' | 'success' | 'warning' | 'destructive' | 'info';
+
+const variantIcons: Record<BannerVariant, LucideIcon> = {
+  default: Info,
+  success: CircleCheckBig,
+  warning: AlertTriangle,
+  destructive: AlertCircle,
+  info: Info,
+};
+
+interface AlertBannerProps {
+  message: string;
+  variant?: BannerVariant;
+  onClose?: () => void;
+}
+
+export function AlertBanner({
+  message,
+  variant = 'default',
+  onClose,
+}: AlertBannerProps) {
+  const Icon = variantIcons[variant];
+
+  return (
+    <div role="status" className={cn(bannerVariants({ variant }))}>
+      <Icon
+        size={16}
+        strokeWidth={2.25}
+        className={cn(iconVariants({ variant }))}
+      />
+
+      <p className="text-sm font-medium leading-snug flex-1">{message}</p>
+
+      {onClose && (
+        <button
+          onClick={onClose}
+          aria-label="Dismiss"
+          className="shrink-0 opacity-60 hover:opacity-100 transition-opacity cursor-pointer"
+        >
+          <X size={16} />
+        </button>
+      )}
+    </div>
+  );
+}

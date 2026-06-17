@@ -2,11 +2,11 @@ import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
 import ToolBar from './ToolBar';
-import type { Post } from '../../../../types';
+import type { SavePost } from '../../../../types';
 
 interface RichTextEditorProps {
-  post: Post;
-  setPost: React.Dispatch<React.SetStateAction<Post>>;
+  post: SavePost;
+  setPost: React.Dispatch<React.SetStateAction<SavePost>>;
 }
 
 function RichTextEditor({ post, setPost }: RichTextEditorProps) {

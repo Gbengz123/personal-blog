@@ -1,4 +1,17 @@
 import type { JSONContent } from '@tiptap/react';
+import { z } from 'zod';
+import {
+  BasePostSchema,
+  CategoriesSchema,
+  PostSummarySchema,
+  PostWithCountSchema,
+  SavePostSchema,
+} from './zodSchema/post.schema';
+import type {
+  DashboardDataSchema,
+  StatsSchema,
+} from './zodSchema/dashboard.schema';
+import type { $ZodIssue } from 'zod/v4/core';
 
 // Shared types between componenets and context
 export type Admin = {
@@ -15,27 +28,11 @@ type UserBase = {
 
 export type User = Admin | UserBase;
 
-export interface Stats {
-  totalPosts: number;
-  publishedPosts: number;
-  draftPosts: number;
-  totalComments: number;
-  pendingReviewComments: number;
-  postsThisMonth: number;
-}
+export type Stats = z.infer<typeof StatsSchema>;
 
-export interface RecentPost {
-  published: boolean;
-  id: number;
-  title: string;
-  createdAt: Date;
-  views: number;
-}
+export type PostSummary = z.infer<typeof PostSummarySchema>;
 
-export interface DashboardData {
-  stats: Stats;
-  recentPosts: RecentPost[];
-}
+export type DashboardData = z.infer<typeof DashboardDataSchema>;
 
 export type PostsQuery = {
   published?: boolean | undefined;
@@ -44,20 +41,67 @@ export type PostsQuery = {
   limit?: number;
 };
 
-export type Post = {
-  id?: number;
-  title: string;
-  published: boolean;
-  content?: JSONContent;
-  views?: number;
-  createdAt: string;
-  category?: string;
-  tags?: string[];
+export type Post = Omit<z.infer<typeof BasePostSchema>, 'content'> & {
+  content: JSONContent;
 };
 
-export type PostWithCount = { posts: Post[]; postsCount: number };
+export type SavePost = Omit<z.infer<typeof SavePostSchema>, 'content'> & {
+  content: JSONContent;
+};
 
-export type Categories = {
-  id: number;
-  name: string;
-}[];
+export type PostWithCount = z.infer<typeof PostWithCountSchema>;
+
+export type Categories = z.infer<typeof CategoriesSchema>;
+
+//Errors
+export const ERROR_TYPES = [
+  'validation-issues',
+  'api',
+  'api-authentication',
+  'api-validation',
+  'client-validation',
+  'unknown',
+] as const;
+
+export type ErrorType = (typeof ERROR_TYPES)[number];
+
+export type BaseError<T extends ErrorType> = {
+  type: T;
+  message: string;
+};
+
+// For Array validation
+export type IssuesError = BaseError<'validation-issues'> & {
+  issues: $ZodIssue[];
+};
+
+type FlattenErrorResult = {
+  formErrors: string[];
+  fieldErrors: Record<string, string[]>;
+};
+
+// General Api errors e.g 404
+export type ApiError = BaseError<'api'>;
+
+export type ApiAuthenticationError = BaseError<'api-authentication'>;
+
+// For Object validation from server
+export type ApiValidationError = BaseError<'api-validation'> & {
+  errors: FlattenErrorResult;
+};
+
+// For Object validation on client side (frontend) e.g forms we just exclude formErrors
+// because typescript helps us guard
+export type ClientValidationError = BaseError<'client-validation'> & {
+  fieldErrors: Record<string, string[]>;
+};
+
+export type UnknownError = BaseError<'unknown'>;
+
+export type AppError =
+  | ApiError
+  | ApiValidationError
+  | ApiAuthenticationError
+  | ClientValidationError
+  | IssuesError
+  | UnknownError;

@@ -1,9 +1,9 @@
-import type { Post } from '../../../../types';
-import RichTextEditor from './RichtextEditor';
+import type { SavePost } from '../../../../types';
+import RichTextEditor from './RichTextEditor';
 interface EditorProps {
   mode: 'edit' | 'create';
-  post: Post;
-  setPost: React.Dispatch<React.SetStateAction<Post>>;
+  post: SavePost;
+  setPost: React.Dispatch<React.SetStateAction<SavePost>>;
 }
 
 function Editor({ mode, post, setPost }: EditorProps) {

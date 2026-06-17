@@ -1,16 +1,16 @@
-import type { PostWithCount } from '../../../../types';
 import useDebounce from '../../../../hooks/useDebounce';
 import type { Filter } from '../../../../pages/dashboard/page_content/Posts';
 import { useAuth } from '../../../../context/auth/AuthContext';
 import { useQuery } from '@tanstack/react-query';
 import buildPostQuery from '../../../../utils/buildPostQuery';
-import fetchData from '../../../../utils/fetchData';
 import formatDate from '../../../../utils/formatDate';
 import { Link } from 'react-router-dom';
 import { Edit2, Trash2, MoreHorizontal, Eye } from 'lucide-react';
 import StatusBadge from '../../../ui/StatusBadge';
 import type React from 'react';
 import Pagination from '../../../ui/Pagination';
+import { getPosts } from '../../../../api/posts/posts.api';
+import { useDeletePostMutation } from '../../../../api/posts/posts.mutation';
 
 interface PostsTableProps {
   setPage: React.Dispatch<React.SetStateAction<number>>;
@@ -32,6 +32,8 @@ function PostsTable({ searchInput, filter, page, setPage }: PostsTableProps) {
 
   const { token, logout } = useAuth();
 
+  const deletePostMutation = useDeletePostMutation();
+
   const { data, isLoading, error } = useQuery({
     queryKey: [
       'posts',
@@ -39,16 +41,10 @@ function PostsTable({ searchInput, filter, page, setPage }: PostsTableProps) {
       queryFilters.published,
       queryFilters.limit,
       debouncedSearch,
-      token,
     ],
     queryFn: () => {
       const query = buildPostQuery(queryFilters);
-      console.log(query);
-      return fetchData<PostWithCount>(
-        `posts?${query}&comments=false&count=true`,
-        logout,
-        token
-      );
+      return getPosts({ token, logout, query });
     },
   });
 
@@ -137,6 +133,13 @@ function PostsTable({ searchInput, filter, page, setPage }: PostsTableProps) {
                       </button>
                     </Link>
                     <button
+                      onClick={() =>
+                        deletePostMutation.mutate({
+                          id: String(post.id),
+                          token,
+                          logout,
+                        })
+                      }
                       className="w-8 h-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-destructive hover:bg-red-50 dark:hover:bg-red-900/20 transition-all cursor-pointer"
                       title="Delete"
                     >

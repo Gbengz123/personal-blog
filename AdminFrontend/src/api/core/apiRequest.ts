@@ -1,0 +1,68 @@
+import type { ZodType } from 'zod';
+import z, { flattenError } from 'zod';
+import type { ApiValidationError, AppError, IssuesError } from '../../types';
+import { safeJson } from './safeJson';
+
+interface ApiRequestOptions<Tschema extends ZodType> {
+  url: string;
+  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  schema: Tschema;
+  body?: unknown;
+  token?: string;
+  logout?: () => void;
+}
+
+async function apiRequest<Tschema extends ZodType>({
+  url,
+  method,
+  schema,
+  body,
+  token,
+  logout,
+}: ApiRequestOptions<Tschema>): Promise<z.infer<Tschema>> {
+  const res = await fetch(`http://localhost:3000/api/admin/${url}`, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token && { Authorization: `Bearer ${token}` }),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+
+  if (res.status === 401) {
+    logout?.();
+    throw new Error('Unauthorized: session expired. Please log in again.');
+  }
+
+  const data = await safeJson(res);
+
+  if (!res.ok) {
+    const error = data as AppError;
+    throw error;
+  }
+
+  // For delete response
+  if (res.status === 204) return null;
+
+  const parsedResponse = schema.safeParse(data);
+  if (!parsedResponse.success) {
+    // Check if its a zodArray, here we handle issues instead (check doc for more info)
+    if ('issues' in parsedResponse.error) {
+      throw {
+        type: 'validation-issues',
+        message: 'Invalid server response',
+        issues: parsedResponse.error.issues,
+      } satisfies IssuesError;
+    }
+
+    throw {
+      type: 'api-validation',
+      message: 'Invalid server response',
+      errors: flattenError(parsedResponse.error),
+    } satisfies ApiValidationError;
+  }
+
+  return parsedResponse.data;
+}
+
+export default apiRequest;

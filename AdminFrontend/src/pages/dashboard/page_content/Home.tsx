@@ -5,25 +5,23 @@ import Stats from '../../../components/dashboard/ui/home/Stats';
 import RecentPosts from '../../../components/dashboard/ui/home/RecentPosts';
 import Activity from '../../../components/dashboard/ui/home/Activity';
 import QuickAction from '../../../components/dashboard/ui/home/QuickAction';
-import type { DashboardData } from '../../../types';
-import fetchData from '../../../utils/fetchData';
+import { getDahsboard } from '../../../api/posts/posts.api';
 
 function Home() {
   const { token, user, logout } = useAuth();
   const admin = user as Admin;
 
-  const { data, isPending, error } = useQuery({
-    queryKey: ['dashboard', token],
-    queryFn: () => fetchData<DashboardData>('dashboard', logout, token),
-    enabled: true,
+  const { data, isPending, error, isError } = useQuery({
+    queryKey: ['dashboard'],
+    queryFn: () => getDahsboard({ token, logout }),
   });
 
   if (isPending) {
     return <div>Loading...</div>;
   }
 
-  if (error) {
-    return <div>Error loading dashboard</div>;
+  if (isError) {
+    return <p>{error.message}</p>;
   }
 
   const recent = data.recentPosts;

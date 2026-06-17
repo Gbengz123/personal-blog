@@ -7,7 +7,7 @@ import ProtectedRoute from './components/auth/ProtetedRoute';
 import LoginForm from './pages/auth/page_content/LoginForm';
 import Dashboard from './pages/dashboard/Dashboard';
 import Home from './pages/dashboard/page_content/Home';
-import PostEditor from './pages/dashboard/page_content/PostEditor';
+import PostEditor from './pages/dashboard/page_content/EditPostPage';
 
 const routes: RouteObject[] = [
   {

@@ -1,4 +1,4 @@
-import type { RecentPost } from '../../../../types';
+import type { PostSummary } from '../../../../types';
 import formatDate from '../../../../utils/formatDate';
 import StatusBadge from '../../../ui/StatusBadge';
 import { Link } from 'react-router-dom';
@@ -6,7 +6,7 @@ import Button from '../../../ui/Button';
 import { Edit2, Eye } from 'lucide-react';
 
 interface RecentPostsProps {
-  recent: RecentPost[];
+  recent: PostSummary[];
 }
 
 function RecentPosts({ recent }: RecentPostsProps) {

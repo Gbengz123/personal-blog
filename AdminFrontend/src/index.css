@@ -1,86 +1,106 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @config "../tailwind.config.js";
 /* =========================
    LIGHT THEME (default)
 ========================= */
 :root {
   --font-size: 16px;
-  --background: #FAF9F6;
-  --foreground: #1A1918;
-  --card: #FFFFFF;
-  --card-foreground: #1A1918;
-  --popover: #FFFFFF;
-  --popover-foreground: #1A1918;
-  --primary: #1A1918;
-  --primary-foreground: #FAF9F6;
-  --secondary: #F3F1EC;
-  --secondary-foreground: #1A1918;
-  --muted: #F3F1EC;
-  --muted-foreground: #7A7066;
-  --accent: #C05C3C;
-  --accent-foreground: #FFFFFF;
-  --destructive: #DC2626;
-  --destructive-foreground: #FFFFFF;
+  --background: #faf9f6;
+  --foreground: #1a1918;
+  --card: #ffffff;
+  --card-foreground: #1a1918;
+  --popover: #ffffff;
+  --popover-foreground: #1a1918;
+  --primary: #1a1918;
+  --primary-foreground: #faf9f6;
+  --secondary: #f3f1ec;
+  --secondary-foreground: #1a1918;
+  --muted: #f3f1ec;
+  --muted-foreground: #7a7066;
+  --accent: #c05c3c;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --destructive-background: #fef2f2;
+  --success: #4f7a57;
+  --success-foreground: #ffffff;
+  --success-background: #edf7ee;
+  --warning: #c68a2e;
+  --warning-foreground: #ffffff;
+  --warning-background: #fff6e8;
+  --info: #5b8fa8;
+  --info-foreground: #ffffff;
+  --info-background: #eef6fa;
   --border: rgba(26, 25, 24, 0.1);
   --input: transparent;
-  --input-background: #F3F1EC;
-  --switch-background: #C8C4BE;
+  --input-background: #f3f1ec;
+  --switch-background: #c8c4be;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: #C05C3C;
-  --chart-1: #C05C3C;
-  --chart-2: #5B8FA8;
-  --chart-3: #7A9E7E;
-  --chart-4: #E8A87C;
-  --chart-5: #9B7BB8;
+  --ring: #c05c3c;
+  --chart-1: #c05c3c;
+  --chart-2: #5b8fa8;
+  --chart-3: #7a9e7e;
+  --chart-4: #e8a87c;
+  --chart-5: #9b7bb8;
   --radius: 0.75rem;
-  --sidebar: #F7F5F0;
-  --sidebar-foreground: #1A1918;
-  --sidebar-primary: #1A1918;
-  --sidebar-primary-foreground: #FAF9F6;
-  --sidebar-accent: #EDE9E3;
-  --sidebar-accent-foreground: #1A1918;
+  --sidebar: #f7f5f0;
+  --sidebar-foreground: #1a1918;
+  --sidebar-primary: #1a1918;
+  --sidebar-primary-foreground: #faf9f6;
+  --sidebar-accent: #ede9e3;
+  --sidebar-accent-foreground: #1a1918;
   --sidebar-border: rgba(26, 25, 24, 0.08);
-  --sidebar-ring: #C05C3C;
+  --sidebar-ring: #c05c3c;
 }
 
 .dark {
-  --background: #17161A;
-  --foreground: #EDE9E3;
-  --card: #211F24;
-  --card-foreground: #EDE9E3;
-  --popover: #211F24;
-  --popover-foreground: #EDE9E3;
-  --primary: #EDE9E3;
-  --primary-foreground: #1A1918;
-  --secondary: #2A2730;
-  --secondary-foreground: #EDE9E3;
-  --muted: #2A2730;
-  --muted-foreground: #9E9890;
-  --accent: #D4745A;
-  --accent-foreground: #FFFFFF;
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --background: #17161a;
+  --foreground: #ede9e3;
+  --card: #211f24;
+  --card-foreground: #ede9e3;
+  --popover: #211f24;
+  --popover-foreground: #ede9e3;
+  --primary: #ede9e3;
+  --primary-foreground: #1a1918;
+  --secondary: #2a2730;
+  --secondary-foreground: #ede9e3;
+  --muted: #2a2730;
+  --muted-foreground: #9e9890;
+  --accent: #d4745a;
+  --accent-foreground: #ffffff;
+  --destructive: #f0625f; /* was oklch(0.396 0.141 25.723) — now matches the lightness/legibility of success/warning/info */
+  --destructive-foreground: #ffffff; /* was oklch(0.637 0.237 25.331) — white icon on the red circle, consistent with light mode */
+  --destructive-background: #3a1f22; /* unchanged */
+  --success: #6ea877;
+  --success-foreground: #ffffff;
+  --success-background: #233127;
+  --warning: #e0a64a;
+  --warning-foreground: #1a1918;
+  --warning-background: #3a2d16;
+  --info: #7bafc8;
+  --info-foreground: #1a1918;
+  --info-background: #21323a;
   --border: rgba(237, 233, 227, 0.1);
-  --input: #2A2730;
-  --input-background: #2A2730;
-  --switch-background: #4A4650;
-  --ring: #D4745A;
+  --input: #2a2730;
+  --input-background: #2a2730;
+  --switch-background: #4a4650;
+  --ring: #d4745a;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --chart-1: #D4745A;
-  --chart-2: #7BAFC8;
-  --chart-3: #9ABE9E;
-  --chart-4: #E8B896;
-  --chart-5: #B59BC8;
-  --sidebar: #1E1C21;
-  --sidebar-foreground: #EDE9E3;
-  --sidebar-primary: #D4745A;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #2A2730;
-  --sidebar-accent-foreground: #EDE9E3;
+  --chart-1: #d4745a;
+  --chart-2: #7bafc8;
+  --chart-3: #9abe9e;
+  --chart-4: #e8b896;
+  --chart-5: #b59bc8;
+  --sidebar: #1e1c21;
+  --sidebar-foreground: #ede9e3;
+  --sidebar-primary: #d4745a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2a2730;
+  --sidebar-accent-foreground: #ede9e3;
   --sidebar-border: rgba(237, 233, 227, 0.08);
-  --sidebar-ring: #D4745A;
+  --sidebar-ring: #d4745a;
 }
 
 @theme inline {
@@ -100,6 +120,16 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-background: var(--destructive-background);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-background: var(--success-background);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-background: var(--warning-background);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-background: var(--info-background);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-input-background: var(--input-background);
@@ -122,8 +152,10 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-serif: "Lora", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --breakpoint-sm: 600px;
 }
 
 @layer base {
@@ -246,10 +278,18 @@
   letter-spacing: -0.01em;
 }
 
-.ProseMirror h1 { font-size: 2rem; }
-.ProseMirror h2 { font-size: 1.5rem; }
-.ProseMirror h3 { font-size: 1.25rem; }
-.ProseMirror h4 { font-size: 1.05rem; }
+.ProseMirror h1 {
+  font-size: 2rem;
+}
+.ProseMirror h2 {
+  font-size: 1.5rem;
+}
+.ProseMirror h3 {
+  font-size: 1.25rem;
+}
+.ProseMirror h4 {
+  font-size: 1.05rem;
+}
 
 .ProseMirror h1:first-child,
 .ProseMirror h2:first-child,
@@ -288,7 +328,9 @@
   text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
   text-underline-offset: 3px;
   cursor: pointer;
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
 }
 
 .ProseMirror a:hover {
@@ -321,7 +363,8 @@
 ========================= */
 
 .ProseMirror code {
-  font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, monospace;
+  font-family:
+    ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
   font-size: 0.875em;
   background-color: var(--muted);
   color: var(--foreground);
@@ -335,7 +378,8 @@
 ========================= */
 
 .ProseMirror pre {
-  font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, monospace;
+  font-family:
+    ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
   font-size: 0.875rem;
   background-color: var(--muted);
   color: var(--foreground);
