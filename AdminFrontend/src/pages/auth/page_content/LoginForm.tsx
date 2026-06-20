@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useAuth } from '../../../context/auth/AuthContext';
 import { Navigate } from 'react-router-dom';
+import { loginRequest } from '../../../api/posts/auth.api';
+import handleError from '../../../lib/handleError';
 
 function LoginForm() {
   const { login, user } = useAuth();
@@ -11,51 +13,23 @@ function LoginForm() {
   }
 
   async function handleLogin(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+
+    const email = formData.get('email') as string;
+    const password = formData.get('password') as string;
+
     try {
-      e.preventDefault();
-
-      const formData = new FormData(e.currentTarget);
-      const userData = Object.fromEntries(formData);
-
-      const res = await fetch('http://localhost:3000/api/admin/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-
-        body: JSON.stringify({
-          email: userData.email,
-          password: userData.password,
-        }),
-      });
-
-      if (!res.ok) {
-        const errorData = await res.json();
-        throw new Error(errorData.message || res.status.toString());
-      }
-
-      const data = await res.json();
+      const data = await loginRequest({ email, password });
 
       login(data.token, data.user);
     } catch (error) {
-      if (error instanceof Error) {
-        //
-        if (error.message === 'Failed to fetch') {
-          error.message =
-            'Unable to connect to the server. Please try again later.';
-          // setFetchError()
-        }
-
-        // check for form error
-        if (
-          error.message.includes('email') ||
-          error.message.includes('password')
-        )
+      if ('type' in error) {
+        handleError(error);
+        if (error.type === 'api-authentication') {
           setFormError(error.message);
-
-        console.error('Login failed:', error.message);
-      } else {
-        console.error(`Unknown Error: ${error}`);
+        }
       }
     }
   }

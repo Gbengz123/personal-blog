@@ -5,6 +5,7 @@ import type {
   AppError,
   IssuesError,
   NetworkError,
+  UnknownError,
   UnauthorizedError,
 } from '../../types/errorTypes';
 import { safeJson } from './safeJson';
@@ -36,7 +37,7 @@ async function apiRequest<Tschema extends ZodType>({
       body: body ? JSON.stringify(body) : undefined,
     });
 
-    if (res.status === 401) {
+    if (res.status === 401 && token) {
       logout?.();
       throw {
         type: 'unauthorized',
@@ -74,18 +75,25 @@ async function apiRequest<Tschema extends ZodType>({
 
     return parsedResponse.data;
   } catch (error) {
-    console.error(error);
-    if (!navigator.onLine) {
+    // Re-throw application errors for handleError
+    if ('type' in error) throw error;
+
+    // Network failure (fetch never reached server)
+    if (error instanceof TypeError && error.message === 'Failed to fetch') {
       throw {
         type: 'network',
-        message: 'No internet connection. Check your network and try again.',
+        message: !navigator.onLine
+          ? 'No internet connection. Check your network and try again.'
+          : 'Server unavailable. Please try again later.',
       } satisfies NetworkError;
     }
 
+    // UNKNOWN ERROR
     throw {
-      type: 'network',
-      message: 'Server unavailable. Please try again later.',
-    } satisfies NetworkError;
+      type: 'unknown',
+      message: 'Something unexpected went wrong. Please try again.',
+      original: error,
+    } satisfies UnknownError;
   }
 }
 

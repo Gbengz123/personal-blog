@@ -1,5 +1,5 @@
 import { QueryCache, MutationCache, QueryClient } from '@tanstack/react-query';
-import handleError from '../utils/handleError';
+import handleError from './handleError';
 import { toast } from 'sonner';
 
 const queryClient = new QueryClient({

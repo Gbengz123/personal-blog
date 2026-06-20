@@ -1,15 +1,16 @@
-import { toast } from 'sonner';
-import { appAlert } from '../lib/toast/appAlert';
+import { appAlert } from './toast/appAlert';
 import type { AppError } from '../types/errorTypes';
+import { toast } from 'sonner';
 
 function handleError(error: unknown) {
   const err = error as AppError;
 
   //dismiss previous toasts
-  toast.dismiss();
 
   switch (err.type) {
     case 'api':
+      toast.dismiss();
+      appAlert.error(err.message);
       console.error(`API error: ${err.message}`);
       break;
 
@@ -33,14 +34,17 @@ function handleError(error: unknown) {
       break;
 
     case 'network':
+      toast.dismiss();
       appAlert.error(err.message);
       break;
 
     case 'unauthorized':
+      toast.dismiss();
       appAlert.error(err.message);
       break;
 
     case 'unknown':
+      appAlert.error(err.message);
       console.error(`Unknown error: ${err.message}`);
       break;
 

@@ -1,6 +1,6 @@
 import { createMutation } from '../core/mutationFactory';
 import { createPost, deletePost, updatePost } from './posts.api';
-import handleError from '../../utils/handleError';
+import handleError from '../../lib/handleError';
 import extractFieldErrors from '../../utils/extractFieldErrors';
 
 export const useCreatePostMutation = createMutation({

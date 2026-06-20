@@ -28,7 +28,9 @@ type FlattenErrorResult = {
 };
 
 // General Api errors e.g 404
-export type ApiError = BaseError<'api'>;
+export type ApiError = BaseError<'api'> & {
+  error?: unknown;
+};
 
 export type ApiAuthenticationError = BaseError<'api-authentication'>;
 
@@ -54,7 +56,9 @@ export interface UnauthorizedError {
   message: string;
 }
 
-export type UnknownError = BaseError<'unknown'>;
+export type UnknownError = BaseError<'unknown'> & {
+  original?: unknown;
+};
 
 export type AppError =
   | ApiError

@@ -1,4 +1,4 @@
-import handleError from '../../utils/handleError';
+import handleError from '../../lib/handleError';
 import { createMutation } from '../core/mutationFactory';
 import { approveComment, deleteComment } from './comments.api';
 
