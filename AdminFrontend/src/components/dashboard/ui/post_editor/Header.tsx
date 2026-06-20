@@ -1,4 +1,4 @@
-import type { SavePost } from '../../../../types';
+import type { SavePost } from '../../../../types/postTypes';
 import { useAuth } from '../../../../context/auth/AuthContext';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import type { Mode } from '../../../../pages/dashboard/page_content/EditPostPage';

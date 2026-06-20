@@ -1,6 +1,6 @@
 import { toast } from 'sonner';
 import postToast from './PostToast';
-import type { AppError } from '../../types';
+import type { AppError } from '../../types/errorTypes';
 
 // Intermidiary function that calls our mutation fuction and automatically toasts mutation status
 export default function mutationToast<TVariables, TResult>(

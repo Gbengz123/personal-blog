@@ -2,7 +2,7 @@ import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
 import ToolBar from './ToolBar';
-import type { SavePost } from '../../../../types';
+import type { SavePost } from '../../../../types/postTypes';
 
 interface RichTextEditorProps {
   post: SavePost;

@@ -1,4 +1,4 @@
-import type { SavePost } from '../../../../types';
+import type { SavePost } from '../../../../types/postTypes';
 import RichTextEditor from './RichTextEditor';
 interface EditorProps {
   mode: 'edit' | 'create';

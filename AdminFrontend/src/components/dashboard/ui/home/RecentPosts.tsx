@@ -1,4 +1,4 @@
-import type { PostSummary } from '../../../../types';
+import type { PostSummary } from '../../../../types/postTypes';
 import formatDate from '../../../../utils/formatDate';
 import StatusBadge from '../../../ui/StatusBadge';
 import { Link } from 'react-router-dom';

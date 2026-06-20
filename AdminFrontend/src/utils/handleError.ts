@@ -1,4 +1,4 @@
-import type { AppError } from '../types';
+import type { AppError } from '../types/errorTypes';
 
 function handleError(error: unknown) {
   const err = error as AppError;

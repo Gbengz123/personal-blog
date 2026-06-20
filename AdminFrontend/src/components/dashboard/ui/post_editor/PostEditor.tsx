@@ -1,4 +1,4 @@
-import type { SavePost } from '../../../../types';
+import type { SavePost } from '../../../../types/postTypes';
 import type { Mode } from '../../../../pages/dashboard/page_content/EditPostPage';
 import Header from './Header';
 import { useState } from 'react';

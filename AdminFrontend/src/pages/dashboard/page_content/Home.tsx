@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../../../context/auth/AuthContext';
-import type { Admin } from '../../../types';
+import type { Admin } from '../../../types/userTypes';
 import Stats from '../../../components/dashboard/ui/home/Stats';
 import RecentPosts from '../../../components/dashboard/ui/home/RecentPosts';
 import Activity from '../../../components/dashboard/ui/home/Activity';

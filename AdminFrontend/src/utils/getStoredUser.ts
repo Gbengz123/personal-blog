@@ -1,4 +1,4 @@
-import type { User } from '../types';
+import type { User } from '../types/userTypes';
 
 function getStoredUser(): User | null {
   const storedUser = localStorage.getItem('user');

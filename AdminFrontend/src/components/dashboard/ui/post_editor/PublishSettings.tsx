@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../../../../context/auth/AuthContext';
-import type { SavePost } from '../../../../types';
+import type { SavePost } from '../../../../types/postTypes';
 import { getCategories } from '../../../../api/categories/categories.api';
 
 export interface PublishSettingsProps {

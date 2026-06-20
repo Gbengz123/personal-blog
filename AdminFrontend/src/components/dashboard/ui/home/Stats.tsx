@@ -1,6 +1,6 @@
 import { FileText, Globe, Edit2, MessageSquare } from 'lucide-react';
 import { cn } from '../../../../utils/cn';
-import type { DashboardData } from '../../../../types';
+import type { DashboardData } from '../../../../types/postTypes';
 
 interface StatsProps {
   data: DashboardData;

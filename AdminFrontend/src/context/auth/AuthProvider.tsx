@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { User } from '../../types';
+import type { User } from '../../types/userTypes';
 import { AuthContext } from './AuthContext';
 import getStoredUser from '../../utils/getStoredUser';
 import { useNavigate } from 'react-router-dom';
