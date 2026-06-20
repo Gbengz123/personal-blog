@@ -1,7 +1,12 @@
+import { toast } from 'sonner';
+import { appAlert } from '../lib/toast/appAlert';
 import type { AppError } from '../types/errorTypes';
 
 function handleError(error: unknown) {
   const err = error as AppError;
+
+  //dismiss previous toasts
+  toast.dismiss();
 
   switch (err.type) {
     case 'api':
@@ -25,6 +30,14 @@ function handleError(error: unknown) {
     case 'validation-issues':
       console.error(`Validation issues: ${err.message}`);
       console.error(err.issues);
+      break;
+
+    case 'network':
+      appAlert.error(err.message);
+      break;
+
+    case 'unauthorized':
+      appAlert.error(err.message);
       break;
 
     case 'unknown':

@@ -3,9 +3,21 @@ import { AlertBanner } from '../../components/ui/AlertBanner';
 
 type AlertVariant = 'success' | 'destructive' | 'warning' | 'info';
 
-function showToast(message: string, variant: AlertVariant, duration?: number) {
+function showToast(
+  message: string,
+  variant: AlertVariant,
+  close?: boolean,
+  duration?: number
+) {
   return toast.custom(
-    () => <AlertBanner message={message} variant={variant} />,
+    (id) => (
+      <AlertBanner
+        message={message}
+        variant={variant}
+        toastId={id}
+        close={close}
+      />
+    ),
     {
       toasterId: 'banner',
       duration,
@@ -16,7 +28,7 @@ function showToast(message: string, variant: AlertVariant, duration?: number) {
 export const appAlert = {
   success: (message: string) => showToast(message, 'success'),
 
-  error: (message: string) => showToast(message, 'destructive', Infinity),
+  error: (message: string) => showToast(message, 'destructive', true, Infinity),
 
   warning: (message: string) => showToast(message, 'warning'),
 

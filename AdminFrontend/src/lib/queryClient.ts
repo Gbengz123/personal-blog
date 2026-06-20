@@ -1,6 +1,5 @@
 import { QueryCache, MutationCache, QueryClient } from '@tanstack/react-query';
 import handleError from '../utils/handleError';
-import { appAlert } from './toast/appAlert';
 import { toast } from 'sonner';
 
 const queryClient = new QueryClient({
@@ -20,7 +19,6 @@ const queryClient = new QueryClient({
       console.groupEnd();
 
       handleError(error);
-      appAlert.error(error.message);
     },
   }),
 

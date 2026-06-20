@@ -15,8 +15,6 @@ import {
   useDeleteCommentMutation,
   useApproveCommentMutation,
 } from '../../../../api/posts/comments.mutation';
-import { useEffect } from 'react';
-import { appAlert } from '../../../../lib/toast/appAlert';
 import Pagination from '../../../ui/Pagination';
 import paginationRange from '../../../../utils/paginationRange';
 import CommentsListSkeleton from './CommentsListSkeleton';
@@ -66,12 +64,6 @@ function CommentsList({
       return getCommentsWithPagination({ token, logout, query: commentsQuery });
     },
   });
-
-  useEffect(() => {
-    if (isError) {
-      appAlert.error('Failed to load comment stats');
-    }
-  }, [isError]);
 
   const pRange = paginationRange(
     data?.pagination.page,

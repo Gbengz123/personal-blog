@@ -43,6 +43,17 @@ export type ClientValidationError = BaseError<'client-validation'> & {
   fieldErrors: Record<string, string[]>;
 };
 
+// For network errors where we are not able to connect to server
+export interface NetworkError {
+  type: 'network';
+  message: string;
+}
+
+export interface UnauthorizedError {
+  type: 'unauthorized';
+  message: string;
+}
+
 export type UnknownError = BaseError<'unknown'>;
 
 export type AppError =
@@ -51,4 +62,6 @@ export type AppError =
   | ApiAuthenticationError
   | ClientValidationError
   | IssuesError
+  | NetworkError
+  | UnauthorizedError
   | UnknownError;

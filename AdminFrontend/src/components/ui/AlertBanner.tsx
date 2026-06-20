@@ -8,13 +8,14 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '../../utils/cn';
+import { toast } from 'sonner';
 
 const bannerVariants = cva(
   [
     'flex items-center gap-3',
     'border rounded-lg',
     'px-4 py-3.5',
-    'w-full sm:w-[350px]',
+    'w-full sm:w-[450px]',
   ],
   {
     variants: {
@@ -60,13 +61,15 @@ const variantIcons: Record<BannerVariant, LucideIcon> = {
 interface AlertBannerProps {
   message: string;
   variant?: BannerVariant;
-  onClose?: () => void;
+  toastId: string | number;
+  close?: boolean;
 }
 
 export function AlertBanner({
   message,
   variant = 'default',
-  onClose,
+  toastId,
+  close,
 }: AlertBannerProps) {
   const Icon = variantIcons[variant];
 
@@ -77,12 +80,10 @@ export function AlertBanner({
         strokeWidth={2.25}
         className={cn(iconVariants({ variant }))}
       />
-
       <p className="text-sm font-medium leading-snug flex-1">{message}</p>
-
-      {onClose && (
+      {close && (
         <button
-          onClick={onClose}
+          onClick={() => toast.dismiss(toastId)}
           aria-label="Dismiss"
           className="shrink-0 opacity-60 hover:opacity-100 transition-opacity cursor-pointer"
         >
