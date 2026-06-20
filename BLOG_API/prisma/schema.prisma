@@ -62,16 +62,21 @@ model PostView {
 }
 
 model Comments {
-  id         Int      @id @default(autoincrement())
+  id         Int           @id @default(autoincrement())
   content    String
-  post       Post     @relation(fields: [postId], references: [id])
+  post       Post          @relation(fields: [postId], references: [id])
   postId     Int
-  user       User?    @relation(fields: [userId], references: [id])
+  user       User?         @relation(fields: [userId], references: [id])
   userId     Int?
   guest_name String?
-  createdAt  DateTime @default(now())
-  reviewed   Boolean  @default(false)
+  createdAt  DateTime      @default(now())
+  status     CommentStatus @default(PENDING)
 
   @@index([postId])
   @@index([userId])
+}
+
+enum CommentStatus {
+  APPROVED
+  PENDING
 }
