@@ -32,7 +32,7 @@ export async function getDashboardData() {
 
     prisma.comments.count({
       where: {
-        reviewed: false,
+        status: 'PENDING',
       },
     }),
 

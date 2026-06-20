@@ -1,26 +1,40 @@
 import { Router } from 'express';
 import * as postController from '../../controllers/post.controller.js';
 import asyncHandler from '../../middleware/aynchHandler.js';
-import validateSchema from '../../middleware/validateSchema.js';
-import { SavePostSchema } from '../../zodSchemas/post.schema.js';
+import validateRequest from '../../middleware/validateRequest.js';
+import {
+  GetPostsQuerySchema,
+  PostParamsSchema,
+  SavePostSchema,
+} from '../../zodSchemas/post.schema.js';
 
 const postsRouter = Router();
 
-postsRouter.get('/', asyncHandler(postController.getPosts));
+postsRouter.get(
+  '/',
+  validateRequest({ query: GetPostsQuerySchema }),
+  asyncHandler(postController.getPosts)
+);
 postsRouter.post(
   '/create',
-  validateSchema(SavePostSchema),
+  validateRequest({ body: SavePostSchema }),
   asyncHandler(postController.createPost)
 );
-postsRouter.delete('/:id', asyncHandler(postController.deletePost));
+postsRouter.delete(
+  '/:id',
+  validateRequest({ params: PostParamsSchema }),
+  asyncHandler(postController.deletePost)
+);
 postsRouter.get('/categories', asyncHandler(postController.getCategories));
-postsRouter.get('/edit-post/:id', asyncHandler(postController.getSavePostData));
-postsRouter.put(
+postsRouter.get(
   '/edit-post/:id',
-  validateSchema(SavePostSchema),
+  validateRequest({ params: PostParamsSchema }),
+  asyncHandler(postController.getSavePostData)
+);
+postsRouter.patch(
+  '/edit-post/:id',
+  validateRequest({ body: SavePostSchema, params: PostParamsSchema }),
   asyncHandler(postController.updatePost)
 );
-
-
 
 export default postsRouter;

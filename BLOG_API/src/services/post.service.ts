@@ -1,6 +1,6 @@
 import prisma from '../db/db.js';
 import { Post, Comments } from '@prisma/client';
-import { SavePost } from '../zodSchemas/post.schema.js';
+import { SavePost } from '../types/post.types.js';
 import { InputJsonValue } from '@prisma/client/runtime/library';
 
 type PostwithComment = Omit<Post, 'contentText'> & { comments: Comments[] };

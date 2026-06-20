@@ -10,7 +10,7 @@ const adminRouter = Router();
 
 //adminRouter.get('/:id', requireAuth, asyncHandler(adminController.getAdmin));
 adminRouter.use('/posts', requireAuth, postsRouter);
-adminRouter.use('/:postId/comments', requireAuth, commentsRouter);
+adminRouter.use('/comments', requireAuth, commentsRouter);
 adminRouter.use(
   '/dashboard',
   requireAuth,

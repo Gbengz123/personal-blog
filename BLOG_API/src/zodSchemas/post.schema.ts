@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import hasText from '../utils/hasText.js';
-import { InputJsonValue, JsonValue } from '@prisma/client/runtime/library';
 
 export const SavePostSchema = z.object({
   id: z.number().optional(),
@@ -26,4 +25,24 @@ export const SavePostSchema = z.object({
   published: z.boolean().default(false),
 });
 
-export type SavePost = Omit<z.infer<typeof SavePostSchema>, 'content'> & {content: JsonValue | InputJsonValue};
+export const GetPostsQuerySchema = z.object({
+  sort: z.enum(['createdAt', 'title', 'id']).optional(),
+
+  page: z.coerce.number().int().min(1).optional(),
+
+  limit: z.coerce.number().int().min(1).optional(),
+
+  order: z.enum(['asc', 'desc']).optional(),
+
+  published: z.coerce.boolean().optional(),
+
+  comments: z.coerce.boolean().optional(),
+
+  search: z.string().optional(),
+
+  count: z.coerce.boolean().optional(),
+});
+
+export const PostParamsSchema = z.object({
+  id: z.coerce.number().int().positive()
+})

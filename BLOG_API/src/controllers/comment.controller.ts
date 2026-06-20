@@ -1,5 +1,41 @@
 import * as commentService from '../services/comment.service.js';
 import { Request, Response } from 'express';
+import { ApproveComment, GetCommentsQuery } from '../types/coment.types.js';
+import { PostsParams } from '../types/post.types.js';
+
+export async function getComments(req: Request, res: Response) {
+  const query = req.validatedQuery as GetCommentsQuery;
+
+  const { page, limit, search, status, authorType } = query;
+
+  const comments = await commentService.getComments({
+    page,
+    limit,
+    search,
+    status,
+    authorType,
+  });
+
+  res.status(200).json(comments);
+}
+
+export async function getCommentStats(req: Request, res: Response) {
+  const commentStats = await commentService.getCommentsStats();
+
+  res.status(200).json(commentStats);
+}
+
+export async function approveComment(req: Request, res: Response) {
+  const params = req.validatedParams as PostsParams;
+  const body = req.validatedBody as ApproveComment;
+
+  const { id } = params;
+  const { status } = body;
+
+  const comment = await commentService.approveComment(id, status);
+
+  res.json(comment);
+}
 
 export async function createComment(req: Request, res: Response) {
   const { postId } = req.params;
@@ -18,7 +54,7 @@ export async function createComment(req: Request, res: Response) {
 
 export async function getCommentsByPostId(req: Request, res: Response) {
   const { postId } = req.params;
-  const order  = req.query.order;
+  const order = req.query.order;
 
   const comments = await commentService.getCommentsByPostId({
     postId: Number(postId),
@@ -32,7 +68,10 @@ export async function updateComment(req: Request, res: Response) {
   const { commentId } = req.params;
   const { content } = req.body;
 
-  const comment = await commentService.updateComment(Number(commentId), content);
+  const comment = await commentService.updateComment(
+    Number(commentId),
+    content
+  );
 
   if (!comment) {
     return res.status(404).json({ message: 'Comment not found' });
@@ -42,9 +81,10 @@ export async function updateComment(req: Request, res: Response) {
 }
 
 export async function deleteComment(req: Request, res: Response) {
-  const { commentId } = req.params;
+  const params = req.validatedParams as PostsParams;
+  const { id } = params;
 
-  const comment = await commentService.deleteComment(Number(commentId));
+  const comment = await commentService.deleteComment(id);
 
   if (!comment) {
     return res.status(404).json({ message: 'Comment not found' });
