@@ -1,4 +1,4 @@
-import type { PostsQuery } from '../types';
+import type { PostsQuery } from '../types/postTypes';
 
 export default function buildPostQuery(params: PostsQuery): string {
   const query = new URLSearchParams();
