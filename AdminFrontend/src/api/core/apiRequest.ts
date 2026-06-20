@@ -1,6 +1,10 @@
 import type { ZodType } from 'zod';
 import z, { flattenError } from 'zod';
-import type { ApiValidationError, AppError, IssuesError } from '../../types';
+import type {
+  ApiValidationError,
+  AppError,
+  IssuesError,
+} from '../../types/errorTypes';
 import { safeJson } from './safeJson';
 
 interface ApiRequestOptions<Tschema extends ZodType> {
@@ -42,7 +46,7 @@ async function apiRequest<Tschema extends ZodType>({
   }
 
   // For delete response
-  if (res.status === 204) return null;
+  if (res.status === 204) return undefined as z.infer<Tschema>;
 
   const parsedResponse = schema.safeParse(data);
   if (!parsedResponse.success) {

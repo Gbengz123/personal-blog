@@ -1,4 +1,4 @@
-import type { Categories } from '../../types';
+import type { Categories } from '../../types/postTypes';
 import { CategoriesSchema } from '../../zodSchema/post.schema';
 import apiRequest from '../core/apiRequest';
 

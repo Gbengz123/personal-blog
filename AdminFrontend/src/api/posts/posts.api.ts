@@ -1,10 +1,15 @@
-import type { DashboardData, PostWithCount, SavePost } from '../../types';
+import type {
+  DashboardData,
+  PostWithCount,
+  SavePost,
+} from '../../types/postTypes';
 import apiRequest from '../core/apiRequest';
 import {
   PostWithCountSchema,
   SavePostSchema,
 } from '../../zodSchema/post.schema';
 import { DashboardDataSchema } from '../../zodSchema/dashboard.schema';
+import z from 'zod';
 
 export interface RequestOptions {
   token: string;
@@ -80,7 +85,7 @@ export async function updatePost({
 }: UpdatePostOptions): Promise<SavePost> {
   return apiRequest({
     url: `posts/edit-post/${id}`,
-    method: 'PUT',
+    method: 'PATCH',
     schema: SavePostSchema,
     body: post,
     token,
@@ -92,11 +97,11 @@ export async function deletePost({
   id,
   token,
   logout,
-}: DeletePostOptions): Promise<SavePost> {
+}: DeletePostOptions): Promise<void> {
   return apiRequest({
     url: `posts/${id}`,
     method: 'DELETE',
-    schema: SavePostSchema,
+    schema: z.void(),
     token,
     logout,
   });
