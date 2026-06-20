@@ -23,30 +23,12 @@ function PublishSettings({ post, setPost }: PublishSettingsProps) {
 
   return (
     <div className="bg-card rounded-xl border border-border p-5 space-y-4">
-      <h3 className="text-sm font-semibold text-foreground">
+      <h3 className="text-sm font-semibold text-foreground mb-2">
         Publish Settings
       </h3>
       <div className="space-y-3">
         <div className="flex flex-col gap-1.5">
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-muted-foreground">
-              Status
-            </label>
-            {/* Will refactor later by creating status field in schema to handle proper satus i.e published, draft, scheduled */}
-            <select
-              value={post.published === true ? 'true' : 'false'}
-              onChange={(e) => {
-                setPost((prev) => ({
-                  ...prev,
-                  published: Boolean(e.target.value),
-                }));
-              }}
-              className="bg-input-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 cursor-pointer"
-            >
-              <option value={'false'}>Draft</option>
-              <option value={'true'}>Published</option>
-            </select>
-          </div>
+          {/* Later add select options for difrent post status when you update schema */}
           <label className="text-xs font-medium text-muted-foreground">
             Category
           </label>
@@ -66,7 +48,7 @@ function PublishSettings({ post, setPost }: PublishSettingsProps) {
                   Select category
                 </option>
 
-                {categories.map((c) => (
+                {categories?.map((c) => (
                   <option key={c.id} value={String(c.id)}>
                     {c.name}
                   </option>

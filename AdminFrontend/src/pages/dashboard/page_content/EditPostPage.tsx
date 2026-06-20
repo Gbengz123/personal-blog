@@ -3,6 +3,7 @@ import { useAuth } from '../../../context/auth/AuthContext';
 import { useQuery } from '@tanstack/react-query';
 import PostEditor from '../../../components/dashboard/ui/post_editor/PostEditor';
 import { getSavePost } from '../../../api/posts/posts.api';
+import { PostEditorSkeleton } from '../../../components/dashboard/ui/post_editor/PostEditorSkeleton';
 
 export type Mode = 'edit' | 'create';
 
@@ -12,7 +13,7 @@ function EditPostPage({ mode }: { mode: Mode }) {
 
   const {
     data: postData,
-    error,
+    isError,
     isSuccess,
   } = useQuery({
     queryKey: ['post', id],
@@ -20,16 +21,16 @@ function EditPostPage({ mode }: { mode: Mode }) {
     enabled: mode === 'edit',
   });
 
-  if (error) console.error(error.message);
-
   const isEditReady = mode === 'create' || (mode === 'edit' && isSuccess);
 
-  if (!isEditReady) return <div>...loading</div>;
-
   return (
-    <div>
-      <PostEditor mode={mode} postData={postData} />
-    </div>
+    <>
+      {!isEditReady || isError ? (
+        <PostEditorSkeleton />
+      ) : (
+        <PostEditor mode={mode} postData={postData} />
+      )}
+    </>
   );
 }
 

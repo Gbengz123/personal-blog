@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useAuth } from '../../../context/auth/AuthContext';
 import { getCommentStats } from '../../../api/posts/comments.api';
 import { cn } from '../../../utils/cn';
-import { appAlert } from '../../../lib/toast/appAlert';
 import { Search } from 'lucide-react';
 import CommentsList from '../../../components/dashboard/ui/comments/CommentsList';
+import CommentStatsSkeleton from '../../../components/dashboard/ui/comments/CommentStatsSkeleton';
 
 const FILTER = ['all', 'APPROVED', 'PENDING', 'guest', 'registered'] as const;
 export type CommentsFilter = (typeof FILTER)[number];
@@ -23,13 +23,8 @@ function Comments() {
   } = useQuery({
     queryKey: ['commentStats'],
     queryFn: () => getCommentStats({ token, logout }),
+    staleTime: 1000 * 60 * 5, // 5 mins
   });
-
-  useEffect(() => {
-    if (isError) {
-      appAlert.error('Failed to load comment stats');
-    }
-  }, [isError]);
 
   const COMMENTSATS = [
     {
@@ -58,7 +53,7 @@ function Comments() {
     <div className="p-6 max-w-7xl mx-auto space-y-6">
       {/* Stats row */}
       {isPending || isError ? (
-        <div>...Skeleton</div>
+        <CommentStatsSkeleton />
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {COMMENTSATS.map((s) => (

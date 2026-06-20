@@ -4,10 +4,9 @@ import type { DashboardData } from '../../../../types/postTypes';
 
 interface StatsProps {
   data: DashboardData;
-  isPending: boolean;
 }
 
-function Stats({ data, isPending }: StatsProps) {
+function Stats({ data }: StatsProps) {
   const stats = [
     {
       label: 'Total Posts',

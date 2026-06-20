@@ -19,6 +19,7 @@ import { useEffect } from 'react';
 import { appAlert } from '../../../../lib/toast/appAlert';
 import Pagination from '../../../ui/Pagination';
 import paginationRange from '../../../../utils/paginationRange';
+import CommentsListSkeleton from './CommentsListSkeleton';
 
 interface CommentsListProps {
   search: string;
@@ -80,7 +81,7 @@ function CommentsList({
   return (
     <>
       {isPending || isError ? (
-        <div>Skeleton...</div>
+        <CommentsListSkeleton rows={4} />
       ) : (
         <div className="bg-card rounded-xl border border-border divide-y divide-border overflow-hidden">
           {data.comments.length === 0 ? (
