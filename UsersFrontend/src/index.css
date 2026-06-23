@@ -1,1 +1,511 @@
 @import 'tailwindcss';
+@config "../tailwind.config.js";
+/* =========================
+   LIGHT THEME (default)
+========================= */
+:root {
+  --font-size: 16px;
+  --background: #faf9f6;
+  --foreground: #1a1918;
+  --card: #ffffff;
+  --card-foreground: #1a1918;
+  --popover: #ffffff;
+  --popover-foreground: #1a1918;
+  --primary: #1a1918;
+  --primary-foreground: #faf9f6;
+  --secondary: #f3f1ec;
+  --secondary-foreground: #1a1918;
+  --muted: #f3f1ec;
+  --muted-foreground: #7a7066;
+  --accent: #c05c3c;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --destructive-background: #fef2f2;
+  --success: #4f7a57;
+  --success-foreground: #ffffff;
+  --success-background: #edf7ee;
+  --warning: #c68a2e;
+  --warning-foreground: #ffffff;
+  --warning-background: #fff6e8;
+  --info: #5b8fa8;
+  --info-foreground: #ffffff;
+  --info-background: #eef6fa;
+  --border: rgba(26, 25, 24, 0.1);
+  --input: transparent;
+  --input-background: #f3f1ec;
+  --switch-background: #c8c4be;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #c05c3c;
+  --chart-1: #c05c3c;
+  --chart-2: #5b8fa8;
+  --chart-3: #7a9e7e;
+  --chart-4: #e8a87c;
+  --chart-5: #9b7bb8;
+  --radius: 0.75rem;
+  --sidebar: #f7f5f0;
+  --sidebar-foreground: #1a1918;
+  --sidebar-primary: #1a1918;
+  --sidebar-primary-foreground: #faf9f6;
+  --sidebar-accent: #ede9e3;
+  --sidebar-accent-foreground: #1a1918;
+  --sidebar-border: rgba(26, 25, 24, 0.08);
+  --sidebar-ring: #c05c3c;
+}
+
+.dark {
+  --background: #17161a;
+  --foreground: #ede9e3;
+  --card: #211f24;
+  --card-foreground: #ede9e3;
+  --popover: #211f24;
+  --popover-foreground: #ede9e3;
+  --primary: #ede9e3;
+  --primary-foreground: #1a1918;
+  --secondary: #2a2730;
+  --secondary-foreground: #ede9e3;
+  --muted: #2a2730;
+  --muted-foreground: #9e9890;
+  --accent: #d4745a;
+  --accent-foreground: #ffffff;
+  --destructive: #f0625f; /* was oklch(0.396 0.141 25.723) — now matches the lightness/legibility of success/warning/info */
+  --destructive-foreground: #ffffff; /* was oklch(0.637 0.237 25.331) — white icon on the red circle, consistent with light mode */
+  --destructive-background: #3a1f22; /* unchanged */
+  --success: #6ea877;
+  --success-foreground: #ffffff;
+  --success-background: #233127;
+  --warning: #e0a64a;
+  --warning-foreground: #1a1918;
+  --warning-background: #3a2d16;
+  --info: #7bafc8;
+  --info-foreground: #1a1918;
+  --info-background: #21323a;
+  --border: rgba(237, 233, 227, 0.1);
+  --input: #2a2730;
+  --input-background: #2a2730;
+  --switch-background: #4a4650;
+  --ring: #d4745a;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #d4745a;
+  --chart-2: #7bafc8;
+  --chart-3: #9abe9e;
+  --chart-4: #e8b896;
+  --chart-5: #b59bc8;
+  --sidebar: #1e1c21;
+  --sidebar-foreground: #ede9e3;
+  --sidebar-primary: #d4745a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2a2730;
+  --sidebar-accent-foreground: #ede9e3;
+  --sidebar-border: rgba(237, 233, 227, 0.08);
+  --sidebar-ring: #d4745a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-background: var(--destructive-background);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-background: var(--success-background);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-background: var(--warning-background);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-background: var(--info-background);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --breakpoint-sm: 600px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  /**
+  * Default typography styles for HTML elements (h1-h4, p, label, button, input).
+  * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
+  */
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
+/* For skeleton */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* =========================
+   PROSEMIRROR EDITOR STYLES
+========================= */
+
+.ProseMirror {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--foreground);
+  background: transparent;
+  outline: none;
+  caret-color: var(--foreground);
+  word-break: break-word;
+}
+
+/* =========================
+   BLOCK SPACING RHYTHM
+========================= */
+
+.ProseMirror > * + * {
+  margin-top: 1.25em;
+}
+
+.ProseMirror > *:first-child {
+  margin-top: 0;
+}
+
+/* =========================
+   PARAGRAPHS
+========================= */
+
+.ProseMirror p {
+  margin: 0;
+  color: var(--foreground);
+  font-weight: var(--font-weight-normal);
+}
+
+.ProseMirror p + p {
+  margin-top: 1.25em;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.ProseMirror h4 {
+  font-family: var(--font-serif);
+  color: var(--foreground);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+  margin-top: 2em;
+  margin-bottom: 0.4em;
+  letter-spacing: -0.01em;
+}
+
+.ProseMirror h1 {
+  font-size: 2rem;
+}
+.ProseMirror h2 {
+  font-size: 1.5rem;
+}
+.ProseMirror h3 {
+  font-size: 1.25rem;
+}
+.ProseMirror h4 {
+  font-size: 1.05rem;
+}
+
+.ProseMirror h1:first-child,
+.ProseMirror h2:first-child,
+.ProseMirror h3:first-child,
+.ProseMirror h4:first-child {
+  margin-top: 0;
+}
+
+/* =========================
+   INLINE FORMATTING
+========================= */
+
+.ProseMirror strong {
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.ProseMirror em {
+  font-style: italic;
+  color: var(--foreground);
+}
+
+.ProseMirror u {
+  text-decoration: underline;
+  text-decoration-color: var(--muted-foreground);
+  text-underline-offset: 3px;
+}
+
+/* =========================
+   LINKS
+========================= */
+
+.ProseMirror a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+
+.ProseMirror a:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* =========================
+   BLOCKQUOTE
+========================= */
+
+.ProseMirror blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 1.75em 0;
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--muted-foreground);
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.ProseMirror blockquote p {
+  color: var(--muted-foreground);
+}
+
+.ProseMirror blockquote p + p {
+  margin-top: 0.75em;
+}
+
+/* =========================
+   CODE (INLINE)
+========================= */
+
+.ProseMirror code {
+  font-family:
+    ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
+  font-size: 0.875em;
+  background-color: var(--muted);
+  color: var(--foreground);
+  padding: 0.15em 0.4em;
+  border-radius: calc(var(--radius) - 6px);
+  border: 1px solid var(--border);
+}
+
+/* =========================
+   CODE BLOCK (PRE)
+========================= */
+
+.ProseMirror pre {
+  font-family:
+    ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
+  font-size: 0.875rem;
+  background-color: var(--muted);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  line-height: 1.7;
+  margin: 1.75em 0;
+}
+
+.ProseMirror pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+
+/* =========================
+   HORIZONTAL RULE
+========================= */
+
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5em 0;
+}
+
+/* =========================
+   LISTS
+========================= */
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.6em;
+  margin: 0;
+  color: var(--foreground);
+}
+
+.ProseMirror ul {
+  list-style-type: disc;
+}
+
+.ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.ProseMirror li {
+  margin-top: 0em;
+  padding-left: 0.25em;
+  line-height: 1.8;
+}
+
+.ProseMirror li::marker {
+  color: var(--muted-foreground);
+}
+
+.ProseMirror li p {
+  margin: 0;
+}
+
+/* Nested lists */
+.ProseMirror ul ul,
+.ProseMirror ul ol,
+.ProseMirror ol ul,
+.ProseMirror ol ol {
+  margin-top: 0.35em;
+}
+
+/* =========================
+   PLACEHOLDER
+========================= */
+
+.ProseMirror.is-editor-empty:first-child::before,
+.ProseMirror p.is-empty.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--muted-foreground);
+  pointer-events: none;
+  float: left;
+  height: 0;
+  opacity: 0.6;
+}
+
+/* =========================
+   TEXT SELECTION
+========================= */
+
+.ProseMirror ::selection {
+  background-color: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: inherit;
+}
+
+/* =========================
+   FOCUS STATE
+========================= */
+
+.ProseMirror:focus {
+  outline: none;
+}
+
+/* =========================
+   DARK MODE OVERRIDES
+========================= */
+
+.dark .ProseMirror {
+  caret-color: var(--foreground);
+}
+
+.dark .ProseMirror code {
+  background-color: var(--input-background);
+  border-color: var(--border);
+}
+
+.dark .ProseMirror pre {
+  background-color: var(--input-background);
+  border-color: var(--border);
+}
+
+.dark .ProseMirror ::selection {
+  background-color: color-mix(in srgb, var(--accent) 25%, transparent);
+}
