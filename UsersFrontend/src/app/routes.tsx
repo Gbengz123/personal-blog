@@ -1,14 +1,14 @@
 import type { RouteObject } from 'react-router-dom';
-import App from './App';
 import HomePage from './pages/HomePage';
 import PostPage from './pages/PostPage';
 import { Navigate } from 'react-router-dom';
-import { AuthLayout, LoginPage, SignUpPage, ForgotPWPage } from './pages/Auth';
+import { MainLayout, AuthLayout } from './Layouts';
+import { LoginPage, SignUpPage, ForgotPWPage } from './pages/Auth';
 
 const routes: RouteObject[] = [
   {
     path: '/',
-    element: <App />,
+    element: <MainLayout />,
     children: [
       {
         index: true,
