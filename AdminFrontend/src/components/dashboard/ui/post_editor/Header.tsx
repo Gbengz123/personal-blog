@@ -25,10 +25,9 @@ function Header({ post, mode }: HeaderProps) {
   const createPostMutation = useCreatePostMutation();
   const updatePostMutation = useUpdatePostMutation();
 
-  function submitPost(published: boolean) {
+  function submitPost() {
     const payload: SavePost = {
       ...post,
-      published,
       contentText: hasText(post.content)
         ? generateText(post.content, [StarterKit])
         : '',
@@ -76,13 +75,9 @@ function Header({ post, mode }: HeaderProps) {
           </span>
         )}
 
-        <Button variant="secondary" size="sm" onClick={() => submitPost(false)}>
-          Save as draft
-        </Button>
-
-        <Button variant="accent" size="sm" onClick={() => submitPost(true)}>
+        <Button variant="accent" size="sm" onClick={submitPost}>
           <Globe size={14} />
-          Publish
+          {mode === 'edit' ? 'Update Post' : 'Create Post'}
         </Button>
       </div>
     </div>

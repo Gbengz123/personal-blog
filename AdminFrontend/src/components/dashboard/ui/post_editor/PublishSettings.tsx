@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../../../../context/auth/AuthContext';
 import type { SavePost } from '../../../../types/postTypes';
 import { getCategories } from '../../../../api/categories/categories.api';
+import { Switch } from '../../../ui/Switch';
 
 export interface PublishSettingsProps {
   post: SavePost;
@@ -22,40 +23,84 @@ function PublishSettings({ post, setPost }: PublishSettingsProps) {
   });
 
   return (
-    <div className="bg-card rounded-xl border border-border p-5 space-y-4">
-      <h3 className="text-sm font-semibold text-foreground mb-2">
+    <div className="rounded-xl border border-border bg-card p-5">
+      <h3 className="mb-5 text-sm font-semibold text-foreground">
         Publish Settings
       </h3>
-      <div className="space-y-3">
-        <div className="flex flex-col gap-1.5">
-          {/* Later add select options for difrent post status when you update schema */}
-          <label className="text-xs font-medium text-muted-foreground">
+
+      <div className="space-y-5">
+        {/* Category */}
+        <div className="space-y-2">
+          <label className="text-xs font-medium text-muted-foreground ">
             Category
           </label>
+
           <select
-            value={post.categoryId || ''}
+            value={post.categoryId}
             disabled={isPending || isFetching}
             onChange={(e) =>
-              setPost({ ...post, categoryId: Number(e.target.value) })
+              setPost({
+                ...post,
+                categoryId: Number(e.target.value),
+              })
             }
-            className="bg-input-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 cursor-pointer"
+            className="w-full rounded-lg border border-border bg-input-background px-3 py-2 text-sm text-foreground outline-none transition focus:ring-2 focus:ring-ring/30"
           >
             {isPending ? (
-              <option value="">Loading categories...</option>
+              <option>Loading categories...</option>
             ) : (
-              <>
-                <option value="" disabled>
-                  Select category
+              categories?.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.name}
                 </option>
-
-                {categories?.map((c) => (
-                  <option key={c.id} value={String(c.id)}>
-                    {c.name}
-                  </option>
-                ))}
-              </>
+              ))
             )}
           </select>
+        </div>
+
+        {/* Publish switch */}
+        <div className="flex items-start justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-sm font-medium text-foreground">Published</p>
+            <p className="text-xs text-muted-foreground">
+              Make this post publicly visible.
+            </p>
+          </div>
+
+          <Switch
+            checked={post.published}
+            color="success"
+            onCheckedChange={(checked) =>
+              setPost({
+                ...post,
+                published: checked,
+              })
+            }
+          />
+        </div>
+
+        <div className="border-t border-border" />
+
+        {/* Featured */}
+        <div className="flex items-start justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-sm font-medium text-foreground">Featured</p>
+            <p className="text-xs text-muted-foreground">
+              Display this post at the top of the homepage.
+            </p>
+          </div>
+
+          <Switch
+            checked={post.featured}
+            disabled={!post.published}
+            color="success"
+            onCheckedChange={(checked) =>
+              setPost({
+                ...post,
+                featured: checked,
+              })
+            }
+          />
         </div>
       </div>
     </div>
