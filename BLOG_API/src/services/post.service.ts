@@ -84,7 +84,9 @@ export async function getPosts({
       category: true,
       comments: summary ? false : true,
       featured: true,
-      author: {select: {id: true, first_name: true, last_name: true, email: true}},
+      author: {
+        select: { id: true, first_name: true, last_name: true, email: true },
+      },
       _count: commentCount
         ? {
             select: {
@@ -99,7 +101,7 @@ export async function getPosts({
   const formattedPosts = commentCount
     ? posts.map(({ _count, ...post }) => ({
         ...post,
-        commentCount: _count.comments,
+        commentsCount: _count.comments,
       }))
     : posts;
 
@@ -120,14 +122,69 @@ export async function getPosts({
   return formattedPosts;
 }
 
-export async function getPostById(id: number): Promise<Post | null> {
+export async function getPostById(id: number) {
   const post = await prisma.post.findUnique({
     where: {
-      id: id,
+      id,
+    },
+    select: {
+      id: true,
+      title: true,
+      category: {
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+        },
+      },
+      tags: true,
+      content: true,
+      contentText: true,
+      views: true,
+      createdAt: true,
+      featured: true,
+
+      author: {
+        select: {
+          id: true,
+          first_name: true,
+          last_name: true,
+          email: true,
+        },
+      },
+
+      comments: {
+        select: {
+          id: true,
+          guest_name: true,
+          user: { select: { id: true, username: true } },
+          content: true,
+          createdAt: true,
+          status: true,
+        },
+      },
+
+      _count: {
+        select: {
+          comments: true,
+        },
+      },
     },
   });
 
-  return post;
+  if (!post) {
+    return null;
+  }
+
+  const { _count, ...rest } = post;
+
+  // Format comment count into commentCount property
+  const formattedPost = {
+    ...rest,
+    commentsCount: _count.comments,
+  };
+
+  return formattedPost;
 }
 
 // for editing a post, we need to get the post data without the comments and contentText
