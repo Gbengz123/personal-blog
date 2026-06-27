@@ -31,7 +31,7 @@ function RichTextEditor({ post, setPost }: RichTextEditorProps) {
 
       <EditorContent
         editor={editor}
-        className="w-full px-6 py-5 bg-transparent prose"
+        className="w-full px-6 py-5 bg-transparent prose max-h-screen overflow-y-scroll"
         style={{
           fontFamily: 'var(--font-serif)',
         }}

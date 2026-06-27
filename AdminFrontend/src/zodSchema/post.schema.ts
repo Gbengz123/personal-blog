@@ -17,6 +17,7 @@ export const BasePostSchema = z.object({
   categoryId: z.number().nullable(),
   views: z.number(),
   createdAt: z.string(),
+  featured: z.boolean(),
 });
 
 export const PostSummarySchema = BasePostSchema.pick({
@@ -27,7 +28,14 @@ export const PostSummarySchema = BasePostSchema.pick({
   createdAt: true,
 });
 
-export const PostWithCountSchema = z.object({
+const PaginationSchema = z.object({
+  total: z.number(),
+  page: z.number(),
+  limit: z.number(),
+  pages: z.number().int(),
+});
+
+export const PostWithPaginationSchema = z.object({
   posts: z.array(
     BasePostSchema.pick({
       id: true,
@@ -38,7 +46,7 @@ export const PostWithCountSchema = z.object({
       tags: true,
     })
   ),
-  postsCount: z.number(),
+  pagination: PaginationSchema,
 });
 
 export const SavePostSchema = BasePostSchema.omit({

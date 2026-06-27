@@ -74,6 +74,7 @@ function PublishSettings({ post, setPost }: PublishSettingsProps) {
               setPost({
                 ...post,
                 published: checked,
+                featured: checked ? post.featured : false,
               })
             }
           />

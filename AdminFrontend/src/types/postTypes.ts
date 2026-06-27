@@ -4,7 +4,7 @@ import {
   BasePostSchema,
   CategoriesSchema,
   PostSummarySchema,
-  PostWithCountSchema,
+  PostWithPaginationSchema,
   SavePostSchema,
 } from '../zodSchema/post.schema';
 import type {
@@ -33,6 +33,6 @@ export type SavePost = Omit<z.infer<typeof SavePostSchema>, 'content'> & {
   content: JSONContent;
 };
 
-export type PostWithCount = z.infer<typeof PostWithCountSchema>;
+export type PostWithPagination = z.infer<typeof PostWithPaginationSchema>;
 
 export type Categories = z.infer<typeof CategoriesSchema>;

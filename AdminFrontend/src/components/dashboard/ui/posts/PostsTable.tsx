@@ -12,6 +12,7 @@ import Pagination from '../../../ui/Pagination';
 import { getPosts } from '../../../../api/posts/posts.api';
 import { useDeletePostMutation } from '../../../../api/posts/posts.mutation';
 import PostsTableSkeleton from './PostsTableSkeleton';
+import type { PostWithPagination } from '../../../../types/postTypes';
 
 interface PostsTableProps {
   setPage: React.Dispatch<React.SetStateAction<number>>;
@@ -50,9 +51,13 @@ function PostsTable({ searchInput, filter, page, setPage }: PostsTableProps) {
   });
 
   const posts = data?.posts ?? [];
-  const postsCount = data?.postsCount ?? 0;
+  const pagintion: PostWithPagination['pagination'] = data?.pagination ?? {
+    total: 0,
+    pages: 0,
+    page: 0,
+    limit: 6,
+  };
 
-  const totalPages = Math.ceil(postsCount / queryFilters.limit);
   return (
     <>
       {isLoading || isError ? (
@@ -165,12 +170,12 @@ function PostsTable({ searchInput, filter, page, setPage }: PostsTableProps) {
           {/* Table footer */}
           <div className="px-5 py-4 border-t border-border flex items-center justify-between gap-4">
             <p className="text-xs text-muted-foreground">
-              Showing {data.posts.length} of {data.postsCount} posts
+              Showing {data.posts.length} of {pagintion.total} posts
             </p>
-            {totalPages > 1 && (
+            {pagintion?.pages > 1 && (
               <Pagination
                 page={page}
-                totalPages={totalPages}
+                totalPages={pagintion.pages}
                 setPage={setPage}
               />
             )}

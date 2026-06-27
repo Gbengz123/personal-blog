@@ -1,11 +1,11 @@
 import type {
   DashboardData,
-  PostWithCount,
+  PostWithPagination,
   SavePost,
 } from '../../types/postTypes';
 import apiRequest from '../core/apiRequest';
 import {
-  PostWithCountSchema,
+  PostWithPaginationSchema,
   SavePostSchema,
 } from '../../zodSchema/post.schema';
 import { DashboardDataSchema } from '../../zodSchema/dashboard.schema';
@@ -38,11 +38,11 @@ export async function getPosts({
   token,
   logout,
   query,
-}: getPostOptions): Promise<PostWithCount> {
+}: getPostOptions): Promise<PostWithPagination> {
   return apiRequest({
-    url: `posts?${query}&comments=false&count=true`,
+    url: `posts?${query}&summary=true&pagination=true`,
     method: 'GET',
-    schema: PostWithCountSchema,
+    schema: PostWithPaginationSchema,
     token,
     logout,
   });
