@@ -231,7 +231,6 @@
 ========================= */
 
 .ProseMirror {
-  font-family: var(--font-serif);
   font-size: 1.1rem;
   line-height: 1.8;
   color: var(--foreground);
