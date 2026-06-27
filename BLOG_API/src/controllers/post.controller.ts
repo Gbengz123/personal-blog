@@ -1,52 +1,38 @@
 import { Request, Response } from 'express';
 import * as postService from '../services/post.service.js';
-import {
-  GetPostsCountOptions,
-  GetPostsOptions,
-} from '../services/post.service.js';
+import { GetPostsOptions } from '../services/post.service.js';
 import { GetPostsQuery, PostsParams, SavePost } from '../types/post.types.js';
 
 export async function getPosts(req: Request, res: Response) {
   const query = req.validatedQuery as GetPostsQuery;
 
   // field to sort by, default to createdAt
-  const sortField = query.sort ?? 'createdAt';
+  const sortField = query.sort;
   // page number for pagination, default to 1
   const page = query.page;
-  const limit = page ? (query.limit ?? 10) : undefined;
-  // number of records to skip for pagination, calculated based on page number and limit
-  const skip = limit && page ? (page - 1) * limit : undefined;
+  const limit = query.limit;
 
   const getPostsOptions: GetPostsOptions = {
     published: query.published,
     search: query.search,
 
-    comments: query.comments,
+    summary: query.summary,
 
     orderBy: {
       field: sortField,
-      direction: query.order ?? 'desc',
+      direction: query.order,
     },
 
-    skip,
+    categorySlug: query.categorySlug,
+    pagination: query.pagination,
+    commentCount: query.commentCount,
+
+    page,
     limit,
   };
+  const postsData = await postService.getPosts(getPostsOptions);
 
-  const getPostsCountOptions: GetPostsCountOptions = {
-    published: query.published,
-    search: query.search,
-  };
-
-  const posts = await postService.getPosts(getPostsOptions);
-
-  const includeCount = query.count ?? false;
-
-  res.json({
-    posts,
-    ...(includeCount && {
-      postsCount: await postService.getPostsCount(getPostsCountOptions),
-    }),
-  });
+  res.json(postsData);
 }
 
 export async function getPostById(req: Request, res: Response) {
@@ -81,7 +67,8 @@ export async function getSavePostData(req: Request, res: Response) {
 export async function createPost(req: Request, res: Response) {
   const body = req.validatedBody as SavePost;
 
-  const { title, tags, content, categoryId, contentText, published } = body;
+  const { title, tags, content, categoryId, contentText, published, featured } =
+    body;
 
   const post = await postService.createPost({
     title,
@@ -90,6 +77,7 @@ export async function createPost(req: Request, res: Response) {
     tags,
     categoryId,
     contentText,
+    featured,
   });
 
   res.status(201).json(post);
@@ -97,16 +85,19 @@ export async function createPost(req: Request, res: Response) {
 
 export async function updatePost(req: Request, res: Response) {
   const params = req.validatedParams as PostsParams;
+  const body = req.validatedBody as SavePost;
   const { id } = params;
-  const { title, tags, content, categoryId, contentText, published } = req.body;
+  const { title, tags, content, categoryId, contentText, published, featured } =
+    body;
 
-  const post = await postService.updatePost(Number(id), {
+  const post = await postService.updatePost(id, {
     title,
     content,
     published,
     tags,
     categoryId,
     contentText,
+    featured,
   });
 
   if (!post) {

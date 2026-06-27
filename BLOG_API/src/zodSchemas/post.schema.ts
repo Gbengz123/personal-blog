@@ -15,7 +15,7 @@ export const SavePostSchema = z.object({
       content: z.array(z.unknown()),
     })
     .refine((doc) => hasText(doc), { error: 'Post content cannot be empty' }),
-  
+
   contentText: z.string().trim().min(1, 'Post content Text cannot be empty'),
 
   categoryId: z.number().min(1, 'Category is required').nullable(),
@@ -23,6 +23,8 @@ export const SavePostSchema = z.object({
   tags: z.array(z.string()).default([]),
 
   published: z.boolean().default(false),
+
+  featured: z.boolean().default(false),
 });
 
 export const GetPostsQuerySchema = z.object({
@@ -34,15 +36,31 @@ export const GetPostsQuerySchema = z.object({
 
   order: z.enum(['asc', 'desc']).optional(),
 
-  published: z.coerce.boolean().optional(),
+  published: z
+    .enum(['true', 'false'])
+    .transform((value) => value === 'true')
+    .optional(),
 
-  comments: z.coerce.boolean().optional(),
+  summary: z
+    .enum(['true', 'false'])
+    .transform((value) => value === 'true')
+    .optional(),
 
   search: z.string().optional(),
 
-  count: z.coerce.boolean().optional(),
+  pagination: z
+    .enum(['true', 'false'])
+    .transform((value) => value === 'true')
+    .optional(),
+
+  commentCount: z
+    .enum(['true', 'false'])
+    .transform((value) => value === 'true')
+    .optional(),
+
+  categorySlug: z.string().optional(),
 });
 
 export const PostParamsSchema = z.object({
-  id: z.coerce.number().int().positive()
-})
+  id: z.coerce.number().int().positive(),
+});
