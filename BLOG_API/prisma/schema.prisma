@@ -28,6 +28,7 @@ model Admin {
   last_name  String
   email      String @unique
   password   String
+  posts      Post[]
 }
 
 model Post {
@@ -42,8 +43,13 @@ model Post {
 
   categoryId Int?
   category   Category? @relation(fields: [categoryId], references: [id])
+  featured   Boolean   @default(false)
+  authorId   Int       @default(1)
+  author     Admin     @relation(fields: [authorId], references: [id])
 
   tags String[]
+
+  @@index([featured])
 }
 
 model Category {
