@@ -1,15 +1,13 @@
 import { Outlet } from 'react-router-dom';
-import MenuBar from './MenuBar';
-import Footer from './Footer';
+import NavBar from './NavBar';
 
 function MainLayout() {
   return (
     <>
-      <MenuBar />
-      <main>
+      <NavBar />
+      <main className="flex min-h-[calc(100vh-80px)] flex-col bg-background">
         <Outlet />
       </main>
-      <Footer />
     </>
   );
 }

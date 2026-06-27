@@ -13,7 +13,6 @@ export default function ThemeProvider({
   function setTheme(theme: Theme) {
     setThemeState(theme);
     setStoredTheme(theme);
-    applyTheme(theme);
   }
 
   useEffect(() => {
