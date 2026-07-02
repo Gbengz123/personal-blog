@@ -3,17 +3,18 @@ import bcrypt from 'bcrypt';
 import { Request, Response } from 'express';
 import prisma from '../db/db.js';
 import * as adminService from '../services/admin.service.js';
-
-type Role = 'admin' | 'user';
+import * as userService from '../services/user.service.js';
+import { RegisterUser } from '../types/auth.types.js';
+import type { Login, Role } from '../types/auth.types.js';
 
 // authenticate user, sign token and send the token to client
 
 export function authenticateUser(role: Role) {
   return async function (req: Request, res: Response) {
-    const { email, password } = req.body;
+    const { email, password } = req.validatedBody as Login;
 
     let account;
-    let userPayload
+    let userPayload;
 
     if (role === 'admin') {
       account = await adminService.getAdmin({ email });
@@ -36,7 +37,7 @@ export function authenticateUser(role: Role) {
     if (!account) {
       return res.status(401).json({
         type: 'api-authentication',
-        message: 'Invalid email',
+        message: 'Invalid email or Password',
       });
     }
 
@@ -45,7 +46,7 @@ export function authenticateUser(role: Role) {
     if (!valid) {
       return res.status(401).json({
         type: 'api-authentication',
-        message: 'Incorrect password',
+        message: 'Invalid email or Password',
       });
     }
 
@@ -64,7 +65,42 @@ export function authenticateUser(role: Role) {
 
     res.json({
       token,
-      user: userPayload
+      user: userPayload,
     });
   };
+}
+
+export async function registerUser(req: Request, res: Response) {
+  const { username, email, password } = req.validatedBody as RegisterUser;
+
+  // Check username
+  const existingUsername = await userService.getUsername(username);
+
+  if (existingUsername) {
+    return res.status(409).json({
+      type: 'api-authentication',
+      message: 'Username is already taken.',
+    });
+  }
+
+  // Check email
+  const existingEmail = await userService.getEmail(email);
+
+  if (existingEmail) {
+    return res.status(409).json({
+      type: 'api-authentication',
+      message: 'Email is already in use.',
+    });
+  }
+
+  const hashedPassword = await bcrypt.hash(password, 12);
+
+  // Create User
+  const user = await userService.createUser({
+    username,
+    email,
+    password: hashedPassword,
+  });
+
+  res.status(201).json(user);
 }

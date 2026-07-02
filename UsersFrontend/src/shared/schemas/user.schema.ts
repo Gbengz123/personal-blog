@@ -1,4 +1,4 @@
-import z from "zod";
+import z from 'zod';
 
 export const AdminUserSchema = z.object({
   id: z.number(),
@@ -16,3 +16,4 @@ export const UserSchema = z.discriminatedUnion('role', [
   AdminUserSchema,
   RegularUserSchema,
 ]);
+

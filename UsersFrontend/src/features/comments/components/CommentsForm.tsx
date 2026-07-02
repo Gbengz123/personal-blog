@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Send } from 'lucide-react';
 import Button from '../../../shared/components/ui/Button';
-import InputField from './ui/InputField';
+import InputField from '../../../shared/components/ui/InputField';
 import {
   useCreateCommentMutation,
   useUpdateCommentMutation,

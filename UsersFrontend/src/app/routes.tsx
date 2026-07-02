@@ -18,27 +18,27 @@ const routes: RouteObject[] = [
         path: 'posts/:id',
         element: <PostPage />,
       },
+    ],
+  },
+  {
+    path: '/auth',
+    element: <AuthLayout />,
+    children: [
       {
-        path: 'auth',
-        element: <AuthLayout />,
-        children: [
-          {
-            index: true,
-            element: <Navigate to="login" replace />,
-          },
-          {
-            path: 'login',
-            element: <LoginPage />,
-          },
-          {
-            path: 'sign-up',
-            element: <SignUpPage />,
-          },
-          {
-            path: 'forgot',
-            element: <ForgotPWPage />,
-          },
-        ],
+        index: true,
+        element: <Navigate to="login" replace />,
+      },
+      {
+        path: 'login',
+        element: <LoginPage />,
+      },
+      {
+        path: 'sign-up',
+        element: <SignUpPage />,
+      },
+      {
+        path: 'forgot',
+        element: <ForgotPWPage />,
       },
     ],
   },
