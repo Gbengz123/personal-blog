@@ -5,6 +5,10 @@ declare global {
       validatedBody?: unknown;
       validatedParams?: unknown;
     }
+    interface User {
+      id: number;
+      role: 'admin' | 'user';
+    }
   }
 }
 

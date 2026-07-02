@@ -1,4 +1,5 @@
 import z from 'zod';
+import { CommentSchema } from './comment.schema';
 
 export const CategorySchema = z.object({
   id: z.number(),
@@ -10,20 +11,6 @@ export const AuthorSchema = z.object({
   first_name: z.string(),
   last_name: z.string(),
   email: z.email(),
-});
-
-export const commentUserSchema = z.object({
-  id: z.number(),
-  username: z.string(),
-});
-
-export const commentSchema = z.object({
-  id: z.number(),
-  guest_name: z.string().nullable(),
-  user: commentUserSchema.nullable(),
-  content: z.string(),
-  createdAt: z.coerce.date(),
-  status: z.enum(['PENDING', 'APPROVED']),
 });
 
 export const postSchema = z.object({
@@ -39,7 +26,7 @@ export const postSchema = z.object({
   createdAt: z.coerce.date(),
   featured: z.boolean(),
   author: AuthorSchema,
-  comments: z.array(commentSchema),
+  comments: z.array(CommentSchema),
   commentsCount: z.number().int().nonnegative().optional(),
 });
 

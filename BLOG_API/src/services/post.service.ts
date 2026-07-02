@@ -159,6 +159,7 @@ export async function getPostById(id: number) {
           guest_name: true,
           user: { select: { id: true, username: true } },
           content: true,
+          postId: true,
           createdAt: true,
           status: true,
         },

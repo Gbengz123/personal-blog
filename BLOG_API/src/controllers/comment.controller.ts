@@ -1,6 +1,6 @@
 import * as commentService from '../services/comment.service.js';
 import { Request, Response } from 'express';
-import { ApproveComment, GetCommentsQuery } from '../types/coment.types.js';
+import { ApproveComment, CreateComment, GetCommentsQuery } from '../types/coment.types.js';
 import { PostsParams } from '../types/post.types.js';
 
 export async function getComments(req: Request, res: Response) {
@@ -38,15 +38,14 @@ export async function approveComment(req: Request, res: Response) {
 }
 
 export async function createComment(req: Request, res: Response) {
-  const { postId } = req.params;
-  const { content, guest_name } = req.body;
-  //const authorId = req.user?.id;
+  const { postId, content, guest_name } = req.validatedBody as CreateComment;
+  const userId = req.user ? req.user.id : undefined;
 
   const comment = await commentService.createComment({
-    postId: Number(postId),
+    postId,
     content,
-    //authorId,
     guest_name,
+    userId,
   });
 
   res.status(201).json(comment);

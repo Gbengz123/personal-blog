@@ -1,7 +1,7 @@
 import { ArrowLeft, Calendar, Clock, Eye, Link2, Mail } from 'lucide-react';
 import { RiTwitterXFill } from 'react-icons/ri';
 import { Link, useParams } from 'react-router-dom';
-import CommentsSection from '../../features/comments/components/ui/CommentsSection';
+import CommentsSection from '../../features/comments/components/CommentsSection';
 import Avatar from '../../shared/components/ui/Avatar';
 import { useQuery } from '@tanstack/react-query';
 import { getPost } from '../../features/posts/api/post.api';
@@ -9,7 +9,6 @@ import getInitials from '../../shared/utils/getInitials';
 import formatDate from '../../shared/utils/formatDate';
 import getReadingTime from '../../shared/utils/getReadingTime';
 import Article from '../../features/posts/components/Article';
-
 
 function PostPage() {
   const { id } = useParams();
@@ -121,6 +120,7 @@ function PostPage() {
 
           {/* Comments */}
           <CommentsSection
+            postId={post.id}
             comments={post.comments}
             commentCount={post.commentsCount}
           />

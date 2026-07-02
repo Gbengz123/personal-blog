@@ -22,7 +22,7 @@ function showToast({ message, variant, duration = 4000 }: ShowToastOptions) {
     (id) => <Toast message={message} toastId={id} variant={variant} />,
     {
       duration,
-      toasterId: 'editor',
+      toasterId: 'mutation',
     }
   );
 }

@@ -16,3 +16,27 @@ export const GetCommentsQuerySchema = z.object({
 
   authorType: z.enum(['guest', 'registered']).optional(),
 });
+
+export const CreateCommentSchema = z.object({
+  postId: z
+    .number({
+      error: 'Post ID is required.',
+    })
+    .int()
+    .positive('Invalid post ID.'),
+
+  content: z
+    .string({
+      error: 'Comment is required.',
+    })
+    .trim()
+    .min(1, 'Comment cannot be empty.')
+    .max(1000, 'Comment cannot exceed 1000 characters.'),
+
+  guest_name: z
+    .string()
+    .trim()
+    .min(2, 'Name must be at least 2 characters.')
+    .max(50, 'Name cannot exceed 30 characters.')
+    .optional(),
+});

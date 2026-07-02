@@ -1,10 +1,10 @@
 import prisma from '../db/db.js';
 import { Comments } from '@prisma/client';
-interface createCommentOptions {
+interface CreateCommentOptions {
   postId: number;
   content: string;
-  authorId?: number;
   guest_name?: string;
+  userId?: number;
 }
 
 interface getCommentsByPostIdOptions {
@@ -140,17 +140,61 @@ export async function getCommentsStats() {
   };
 }
 
-export async function createComment(options: createCommentOptions) {
-  const comment = await prisma.comments.create({
-    data: {
-      content: options.content,
-      postId: options.postId,
-      userId: options.authorId,
-      guest_name: options.guest_name,
-    },
+export async function createComment({
+  postId,
+  content,
+  guest_name,
+  userId,
+}: CreateCommentOptions) {
+  // Ensure the post exists
+  const post = await prisma.post.findUnique({
+    where: { id: postId },
+    select: { id: true },
   });
 
-  return comment;
+  if (!post) {
+    throw {
+      type: 'api',
+      message: 'Post not found',
+    };
+  }
+
+  const data = {
+    content,
+    post: {
+      connect: { id: postId },
+    },
+  };
+  
+  if (userId) {
+    Object.assign(data, {
+      user: {
+        connect: { id: userId },
+      },
+    });
+  } else {
+    Object.assign(data, {
+      guest_name: guest_name!.trim(),
+    });
+  }
+  
+  return prisma.comments.create({
+    data,
+    select: {
+      id: true,
+      content: true,
+      createdAt: true,
+      status: true,
+      guest_name: true,
+      postId: true,
+      user: {
+        select: {
+          id: true,
+          username: true,
+        },
+      },
+    },
+  });
 }
 
 export async function getCommentsByPostId(options: getCommentsByPostIdOptions) {

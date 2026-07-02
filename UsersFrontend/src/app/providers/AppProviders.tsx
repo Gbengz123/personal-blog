@@ -10,7 +10,8 @@ function AppProviders() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <AuthProvider>
-          <Toaster id='banner' position='top-center'/>
+          <Toaster id='banner' position='top-center' />
+          <Toaster id='mutation' position='bottom-right'/>
           <Outlet />
         </AuthProvider>
       </ThemeProvider>
