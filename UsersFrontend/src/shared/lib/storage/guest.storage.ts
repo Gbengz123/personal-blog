@@ -26,7 +26,7 @@ export function hasGuestComment(postId: number) {
   return !!getGuestComments()[postId];
 }
 
-export function getGuestCommentId(postId: number) {
+export function getGuestCommentId(postId: number): number | null {
   return getGuestComments()[postId] ?? null;
 }
 

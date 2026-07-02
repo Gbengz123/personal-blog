@@ -6,22 +6,32 @@ import type { Comment } from '../../../../shared/types/comment';
 import { cn } from '../../../../shared/utils/cn';
 import getInitials from '../../../../shared/utils/getInitials';
 import { formatTimeAgo } from '../../../../shared/utils/formatTimeAgo';
+import { useDeleteCommentMutation } from '../../api/comments.mutation';
+import { removeGuestComment } from '../../../../shared/lib/storage/guest.storage';
+import { useParams } from 'react-router-dom';
 
 interface CommentCardProps {
   comment: Comment;
   isOwner?: boolean;
-  onEdit?: (comment: Comment) => void;
+  setEditMode?: (editMode: boolean) => void;
   onDelete?: (comment: Comment) => void;
 }
 
 function CommentCard({
   comment,
   isOwner = false,
-  onEdit,
-  onDelete,
+  setEditMode,
 }: CommentCardProps) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { id } = useParams();
+
+  const deleteCommentMutation = useDeleteCommentMutation();
+
+  const handleDelete = () => {
+    deleteCommentMutation.mutate({ commentId: comment.id });
+    if (deleteCommentMutation.isSuccess) removeGuestComment(Number(id));
+  };
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -101,7 +111,7 @@ function CommentCard({
                   <button
                     onClick={() => {
                       setOpen(false);
-                      onEdit?.(comment);
+                      setEditMode(true);
                     }}
                     className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm text-foreground transition-colors hover:bg-secondary"
                   >
@@ -112,7 +122,7 @@ function CommentCard({
                   <button
                     onClick={() => {
                       setOpen(false);
-                      onDelete?.(comment);
+                      handleDelete();
                     }}
                     className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm text-destructive transition-colors hover:bg-destructive/10"
                   >

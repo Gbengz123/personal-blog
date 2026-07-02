@@ -1,6 +1,6 @@
 import * as commentService from '../services/comment.service.js';
 import { Request, Response } from 'express';
-import { ApproveComment, CreateComment, GetCommentsQuery } from '../types/coment.types.js';
+import { ApproveComment, CreateComment, GetCommentsQuery, UpdateComment } from '../types/coment.types.js';
 import { PostsParams } from '../types/post.types.js';
 
 export async function getComments(req: Request, res: Response) {
@@ -64,16 +64,16 @@ export async function getCommentsByPostId(req: Request, res: Response) {
 }
 
 export async function updateComment(req: Request, res: Response) {
-  const { commentId } = req.params;
-  const { content } = req.body;
+  const { id } = req.validatedParams as PostsParams;
+  const { content } = req.validatedBody as UpdateComment;
 
   const comment = await commentService.updateComment(
-    Number(commentId),
+    id,
     content
   );
 
   if (!comment) {
-    return res.status(404).json({ message: 'Comment not found' });
+    return res.status(404).json({type: 'api', message: 'Comment not found' });
   }
 
   res.json(comment);

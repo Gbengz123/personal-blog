@@ -1,4 +1,4 @@
-import z from "zod";
+import z from 'zod';
 
 export const commentUserSchema = z.object({
   id: z.number(),
@@ -13,4 +13,9 @@ export const CommentSchema = z.object({
   createdAt: z.coerce.date(),
   postId: z.number().int(),
   status: z.enum(['PENDING', 'APPROVED']),
+});
+
+export const UpdateCommentSchema = z.object({
+  id: z.number().int(),
+  content: z.string(),
 });

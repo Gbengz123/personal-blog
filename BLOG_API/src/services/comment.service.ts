@@ -16,7 +16,7 @@ interface GetCommentsOptions {
   limit?: number;
   search?: string;
   status?: 'APPROVED' | 'PENDING';
-  authorType?: 'guest' | 'registered'
+  authorType?: 'guest' | 'registered';
 }
 
 export async function getComments({
@@ -24,9 +24,9 @@ export async function getComments({
   limit = 7,
   search,
   status,
-  authorType
+  authorType,
 }: GetCommentsOptions) {
-  const where: Record<string, unknown> = {}
+  const where: Record<string, unknown> = {};
   // Search comment content or guest name
   if (search) {
     where.OR = [
@@ -50,16 +50,16 @@ export async function getComments({
           },
         },
       },
-    ]
+    ];
   }
 
   // Status filters
   if (status === 'APPROVED') {
-    where.status = 'APPROVED'
+    where.status = 'APPROVED';
   }
 
   if (status === 'PENDING') {
-    where.status = 'PENDING'
+    where.status = 'PENDING';
   }
 
   // User type filters
@@ -165,7 +165,7 @@ export async function createComment({
       connect: { id: postId },
     },
   };
-  
+
   if (userId) {
     Object.assign(data, {
       user: {
@@ -177,7 +177,7 @@ export async function createComment({
       guest_name: guest_name!.trim(),
     });
   }
-  
+
   return prisma.comments.create({
     data,
     select: {
@@ -218,6 +218,11 @@ export async function updateComment(commentId: number, content: string) {
     },
     data: {
       content,
+      status: 'PENDING',
+    },
+    select: {
+      id: true,
+      content: true,
     },
   });
 

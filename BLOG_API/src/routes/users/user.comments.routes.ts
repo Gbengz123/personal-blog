@@ -2,7 +2,11 @@ import { Router } from 'express';
 import * as commentController from '../../controllers/comment.controller.js';
 import asyncHandler from '../../middleware/aynchHandler.js';
 import validateRequest from '../../middleware/validateRequest.js';
-import { CreateCommentSchema } from '../../zodSchemas/comment.schema.js';
+import {
+  CreateCommentSchema,
+  UpdateCommentSchema,
+} from '../../zodSchemas/comment.schema.js';
+import { PostParamsSchema } from '../../zodSchemas/post.schema.js';
 
 const userCommentsRouter = Router({ mergeParams: true });
 
@@ -15,12 +19,14 @@ userCommentsRouter.post(
   validateRequest({ body: CreateCommentSchema }),
   asyncHandler(commentController.createComment)
 );
-userCommentsRouter.put(
-  '/:commentId',
+userCommentsRouter.patch(
+  '/:id',
+  validateRequest({ params: PostParamsSchema, body: UpdateCommentSchema }),
   asyncHandler(commentController.updateComment)
 );
 userCommentsRouter.delete(
-  '/:commentId',
+  '/:id',
+  validateRequest({ params: PostParamsSchema }),
   asyncHandler(commentController.deleteComment)
 );
 

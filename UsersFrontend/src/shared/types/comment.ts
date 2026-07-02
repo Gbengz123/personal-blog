@@ -1,5 +1,5 @@
 import z from "zod"
-import { CommentSchema } from "../schemas/comment.schema"
+import { CommentSchema, UpdateCommentSchema } from "../schemas/comment.schema"
 
 export type Comment = z.infer<typeof CommentSchema>
 
@@ -8,3 +8,5 @@ export interface CreateComment {
   content: string;
   guest_name?: string;
 }
+
+export type UpdateComment = z.infer<typeof UpdateCommentSchema>

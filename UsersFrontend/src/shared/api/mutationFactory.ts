@@ -30,6 +30,7 @@ export function createMutation<TData, TVariables, TError>(
         // run user callback
         config.onSuccess?.(data);
 
+        console.log(queryClient.getQueryCache().getAll());
         // invalidate queries
         if (config.invalidateQueries) {
           config.invalidateQueries.forEach((queryKey) => {
@@ -38,6 +39,10 @@ export function createMutation<TData, TVariables, TError>(
             });
           });
         }
+
+        console.log(
+          queryClient.getQueryState(['post', '50'])
+        );
       },
 
       onError: config.onError,

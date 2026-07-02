@@ -4,7 +4,7 @@ import CommentsForm from './CommentsForm';
 import { useAuth } from '../../../shared/auth/useAuth';
 import { getGuestCommentId } from '../../../shared/lib/storage/guest.storage';
 import CommentCard from './ui/CommentCard';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { removeGuestComment } from '../../../shared/lib/storage/guest.storage';
 
 interface CommentSectionProps {
@@ -19,6 +19,7 @@ function CommentsSection({
   postId,
 }: CommentSectionProps) {
   const { user } = useAuth();
+  const [editMode, setEditMode] = useState(false);
 
   const guestCommentId = getGuestCommentId(postId);
 
@@ -26,12 +27,14 @@ function CommentsSection({
     user ? c.user?.id === user.id : c.id === guestCommentId
   );
 
+  console.log(userComment, editMode);
+
   const otherComments = comments.filter(
     (c) => c !== userComment && c.status === 'APPROVED'
   );
 
   useEffect(() => {
-    // Delete from localstorage if deleted from db 
+    // Delete from localstorage if deleted from db
     if (!user && guestCommentId && !userComment) {
       removeGuestComment(postId);
     }
@@ -49,14 +52,26 @@ function CommentsSection({
 
       {/* Comment List */}
       <div className="mb-10 space-y-4">
-        {userComment && <CommentCard comment={userComment} isOwner />}
+        {userComment && !editMode && (
+          <CommentCard
+            comment={userComment}
+            setEditMode={setEditMode}
+            isOwner
+          />
+        )}
         {otherComments.map((c) => (
           <CommentCard key={c.id} comment={c} isOwner={false} />
         ))}
       </div>
 
       {/* Add Comment */}
-      {!userComment && <CommentsForm />}
+      {(!userComment || editMode) && (
+        <CommentsForm
+          editMode={editMode}
+          userComment={userComment}
+          setEditMode={setEditMode}
+        />
+      )}
     </section>
   );
 }
