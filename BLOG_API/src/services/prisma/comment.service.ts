@@ -1,4 +1,4 @@
-import prisma from '../db/db.js';
+import prisma from '../../db/db.js';
 import { Comments } from '@prisma/client';
 interface CreateCommentOptions {
   postId: number;

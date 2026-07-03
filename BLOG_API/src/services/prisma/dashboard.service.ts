@@ -1,4 +1,4 @@
-import prisma from '../db/db.js';
+import prisma from '../../db/db.js';
 const now = new Date();
 
 const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);

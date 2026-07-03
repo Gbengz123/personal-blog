@@ -1,6 +1,6 @@
-import prisma from '../db/db.js';
+import prisma from '../../db/db.js';
 import { Post } from '@prisma/client';
-import { SavePost } from '../types/post.types.js';
+import { SavePost } from '../../types/post.types.js';
 import { InputJsonValue } from '@prisma/client/runtime/library';
 import type { Prisma } from '@prisma/client';
 

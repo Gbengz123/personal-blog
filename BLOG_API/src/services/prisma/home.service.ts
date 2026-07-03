@@ -1,4 +1,4 @@
-import prisma from '../db/db.js';
+import prisma from '../../db/db.js';
 
 export async function getHome() {
   const [featured, categories] = await Promise.all([

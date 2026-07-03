@@ -2,8 +2,8 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 import { Request, Response } from 'express';
 import prisma from '../db/db.js';
-import * as adminService from '../services/admin.service.js';
-import * as userService from '../services/user.service.js';
+import * as adminService from '../services/prisma/admin.service.js';
+import * as userService from '../services/prisma/user.service.js';
 import { RegisterUser } from '../types/auth.types.js';
 import type { Login, Role } from '../types/auth.types.js';
 

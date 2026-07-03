@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import * as postService from '../services/post.service.js';
-import { GetPostsOptions } from '../services/post.service.js';
+import * as postService from '../services/prisma/post.service.js';
+import { GetPostsOptions } from '../services/prisma/post.service.js';
 import {
   GetPostsQuery,
   PostCommentsQuery,
@@ -62,8 +62,8 @@ export async function getPostComments(req: Request, res: Response) {
   const { id } = req.validatedParams as PostsParams;
   const { order, page, limit, guestCommentId } =
     req.validatedQuery as PostCommentsQuery;
-  
-  const userId = req.user?.id
+
+  const userId = req.user?.id;
 
   const commentsData = await postService.getPostComments({
     postId: id,
@@ -71,7 +71,7 @@ export async function getPostComments(req: Request, res: Response) {
     page,
     limit,
     guestCommentId,
-    userId
+    userId,
   });
 
   res.json(commentsData);

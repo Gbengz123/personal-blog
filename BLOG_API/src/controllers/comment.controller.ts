@@ -1,7 +1,13 @@
-import * as commentService from '../services/comment.service.js';
+import * as commentService from '../services/prisma/comment.service.js';
 import { Request, Response } from 'express';
-import { ApproveComment, CreateComment, GetCommentsQuery, UpdateComment } from '../types/coment.types.js';
+import {
+  ApproveComment,
+  CreateComment,
+  GetCommentsQuery,
+  UpdateComment,
+} from '../types/coment.types.js';
 import { PostsParams } from '../types/post.types.js';
+import { sendNewCommentEmail } from '../services/email/templates/newComment.js';
 
 export async function getComments(req: Request, res: Response) {
   const query = req.validatedQuery as GetCommentsQuery;
@@ -48,6 +54,13 @@ export async function createComment(req: Request, res: Response) {
     userId,
   });
 
+  // Will refactor later, just a basic email service for alerting new comments
+  void sendNewCommentEmail({
+    postTitle: String(postId),
+    comment: content,
+    authorEmail: 'danielgbenga11@gmail.com',
+  }).catch(console.error);
+
   res.status(201).json(comment);
 }
 
@@ -55,13 +68,10 @@ export async function updateComment(req: Request, res: Response) {
   const { id } = req.validatedParams as PostsParams;
   const { content } = req.validatedBody as UpdateComment;
 
-  const comment = await commentService.updateComment(
-    id,
-    content
-  );
+  const comment = await commentService.updateComment(id, content);
 
   if (!comment) {
-    return res.status(404).json({type: 'api', message: 'Comment not found' });
+    return res.status(404).json({ type: 'api', message: 'Comment not found' });
   }
 
   res.json(comment);

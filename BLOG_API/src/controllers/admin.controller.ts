@@ -1,9 +1,7 @@
 import type { Request, Response } from 'express';
-import * as adminService from '../services/admin.service.js';
+import * as adminService from '../services/prisma/admin.service.js';
 
-export async function getAdmin({
-  params: { id },
-}: Request, res: Response) {
+export async function getAdmin({ params: { id } }: Request, res: Response) {
   const admin = await adminService.getAdmin({ id: Number(id) });
 
   if (!admin) {
