@@ -29,9 +29,9 @@ export default function PostCard({ post }: { post: PostSummary }) {
   return (
     <Link
       to={`/posts/${post.id}`}
-      className="block rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      className="block h-full rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
-      <article className="group flex flex-col gap-4 rounded-xl border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+      <article className="group flex h-full flex-col gap-4 rounded-xl border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
         <div className="flex items-start justify-between gap-3">
           {post.category ? (
             <span
@@ -85,7 +85,7 @@ export default function PostCard({ post }: { post: PostSummary }) {
                 <span>{formatDate(post.createdAt)}</span>
                 <span>·</span>
                 <Clock size={10} />
-                <span>{getReadingTime(post.contentText)}</span>
+                <span>{getReadingTime(post.contentText)} min read</span>
               </div>
             </div>
           </div>

@@ -29,7 +29,7 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
 
     setToken(null);
     setUser(null);
-    navigate('/login');
+    navigate('/');
   }
 
   return (

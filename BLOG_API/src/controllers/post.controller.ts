@@ -1,7 +1,12 @@
 import { Request, Response } from 'express';
 import * as postService from '../services/post.service.js';
 import { GetPostsOptions } from '../services/post.service.js';
-import { GetPostsQuery, PostsParams, SavePost } from '../types/post.types.js';
+import {
+  GetPostsQuery,
+  PostCommentsQuery,
+  PostsParams,
+  SavePost,
+} from '../types/post.types.js';
 
 export async function getPosts(req: Request, res: Response) {
   const query = req.validatedQuery as GetPostsQuery;
@@ -51,6 +56,25 @@ export async function getPostById(req: Request, res: Response) {
   }
 
   res.json(post);
+}
+
+export async function getPostComments(req: Request, res: Response) {
+  const { id } = req.validatedParams as PostsParams;
+  const { order, page, limit, guestCommentId } =
+    req.validatedQuery as PostCommentsQuery;
+  
+  const userId = req.user?.id
+
+  const commentsData = await postService.getPostComments({
+    postId: id,
+    order,
+    page,
+    limit,
+    guestCommentId,
+    userId
+  });
+
+  res.json(commentsData);
 }
 
 export async function getSavePostData(req: Request, res: Response) {

@@ -7,10 +7,6 @@ interface CreateCommentOptions {
   userId?: number;
 }
 
-interface getCommentsByPostIdOptions {
-  postId: number;
-  order?: 'asc' | 'desc';
-}
 interface GetCommentsOptions {
   page?: number;
   limit?: number;
@@ -195,20 +191,6 @@ export async function createComment({
       },
     },
   });
-}
-
-export async function getCommentsByPostId(options: getCommentsByPostIdOptions) {
-  const comments = await prisma.comments.findMany({
-    where: {
-      postId: options.postId,
-    },
-
-    orderBy: {
-      createdAt: options.order || 'desc',
-    },
-  });
-
-  return comments;
 }
 
 export async function updateComment(commentId: number, content: string) {

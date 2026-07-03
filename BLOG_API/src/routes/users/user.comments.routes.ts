@@ -8,12 +8,8 @@ import {
 } from '../../zodSchemas/comment.schema.js';
 import { PostParamsSchema } from '../../zodSchemas/post.schema.js';
 
-const userCommentsRouter = Router({ mergeParams: true });
+const userCommentsRouter = Router();
 
-userCommentsRouter.get(
-  '/',
-  asyncHandler(commentController.getCommentsByPostId)
-);
 userCommentsRouter.post(
   '/',
   validateRequest({ body: CreateCommentSchema }),

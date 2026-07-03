@@ -129,7 +129,7 @@ function HomePage() {
                   </span>
                   <span className="flex items-center gap-1 text-xs text-muted-foreground">
                     <Clock size={12} />
-                    {getReadingTime(featured?.contentText)}
+                    {getReadingTime(featured?.contentText)} min read
                   </span>
                 </div>
               </div>

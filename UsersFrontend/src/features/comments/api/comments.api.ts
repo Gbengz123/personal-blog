@@ -3,12 +3,14 @@ import {
   CommentSchema,
   UpdateCommentSchema,
 } from '../../../shared/schemas/comment.schema';
+import { PostCommentsResponseSchema } from '../../../shared/schemas/post.schema';
 import type {
   CreateComment,
   Comment,
   UpdateComment,
 } from '../../../shared/types/comment';
 import z from 'zod';
+import type { PostCommentsResponse } from '../../../shared/types/post';
 
 interface BaseApiOptions {
   token?: string;
@@ -23,7 +25,12 @@ interface UpdateCommentOptions extends BaseApiOptions {
 }
 
 interface DeleteCommentOptions extends BaseApiOptions {
-  commentId: number,
+  commentId: number;
+}
+
+interface GetPostCommentsOptions extends BaseApiOptions {
+  query: string;
+  postId: number;
 }
 
 export async function createComment({
@@ -52,10 +59,27 @@ export async function updateComment({
   });
 }
 
-export function deleteComment({ commentId}: DeleteCommentOptions): Promise<void> {
+export function deleteComment({
+  commentId,
+}: DeleteCommentOptions): Promise<void> {
   return apiRequest({
     url: `comments/${commentId}`,
     method: 'DELETE',
     schema: z.void(),
+  });
+}
+
+export function getPostComments({
+  query,
+  postId,
+  token,
+  logout,
+}: GetPostCommentsOptions): Promise<PostCommentsResponse> {
+  return apiRequest({
+    url: `posts/${postId}/comments?${query}`,
+    method: 'GET',
+    schema: PostCommentsResponseSchema,
+    token,
+    logout
   });
 }

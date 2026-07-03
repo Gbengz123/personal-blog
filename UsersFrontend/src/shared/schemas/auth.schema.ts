@@ -6,7 +6,7 @@ export const RegisterUserSchema = z.object({
     .string()
     .trim()
     .min(3, 'Username must be at least 3 characters.')
-    .max(30, 'Username cannot exceed 30 characters.'),
+    .max(20, 'Username cannot exceed 30 characters.'),
 
   email: z.email('Please enter a valid email address.').trim(),
 

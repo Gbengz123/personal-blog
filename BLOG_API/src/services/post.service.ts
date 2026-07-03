@@ -2,6 +2,7 @@ import prisma from '../db/db.js';
 import { Post } from '@prisma/client';
 import { SavePost } from '../types/post.types.js';
 import { InputJsonValue } from '@prisma/client/runtime/library';
+import type { Prisma } from '@prisma/client';
 
 export const allowedSortFields = ['createdAt', 'title', 'id'] as const;
 export type SortField = (typeof allowedSortFields)[number];
@@ -22,6 +23,15 @@ export interface GetPostsOptions {
 export interface GetPostsCountOptions {
   published?: boolean;
   search?: string;
+}
+
+interface getPostCommentsOptions {
+  postId: number;
+  order?: 'asc' | 'desc';
+  page?: number;
+  limit?: number;
+  userId?: number | null;
+  guestCommentId?: number | null;
 }
 
 export async function getPosts({
@@ -153,21 +163,9 @@ export async function getPostById(id: number) {
         },
       },
 
-      comments: {
-        select: {
-          id: true,
-          guest_name: true,
-          user: { select: { id: true, username: true } },
-          content: true,
-          postId: true,
-          createdAt: true,
-          status: true,
-        },
-      },
-
       _count: {
         select: {
-          comments: true,
+          comments: { where: { status: 'APPROVED' } },
         },
       },
     },
@@ -246,6 +244,71 @@ export async function updatePost(id: number, options: SavePost): Promise<Post> {
       },
     });
   });
+}
+
+export async function getPostComments({
+  postId,
+  order,
+  page = 1,
+  limit = 8,
+  userId = null,
+  guestCommentId = null,
+}: getPostCommentsOptions) {
+  const commentSelect = {
+    id: true,
+    guest_name: true,
+    user: { select: { id: true, username: true } },
+    content: true,
+    postId: true,
+    createdAt: true,
+    status: true,
+  } satisfies Prisma.CommentsSelect;
+
+  const where = {
+    postId,
+    status: 'APPROVED',
+  } satisfies Prisma.CommentsWhereInput;
+
+  const [comments, totalCount, userComment] = await Promise.all([
+    prisma.comments.findMany({
+      where,
+      select: commentSelect,
+      skip: (page - 1) * limit,
+      take: limit,
+      orderBy: {
+        createdAt: order || 'desc',
+      },
+    }),
+
+    prisma.comments.count({
+      where,
+    }),
+
+    // The comment owner should see their own comment even if it's
+    // pending/rejected, and regardless of what page they're on.
+    userId
+      ? prisma.comments.findFirst({
+          where: { postId, user: { id: userId } },
+          select: commentSelect,
+        })
+      : guestCommentId
+        ? prisma.comments.findUnique({
+            where: { id: guestCommentId },
+            select: commentSelect,
+          })
+        : null,
+  ]);
+
+  return {
+    comments,
+    userComment,
+    pagination: {
+      page,
+      limit,
+      pages: Math.max(1, Math.ceil(totalCount / limit)),
+      total: totalCount,
+    },
+  };
 }
 
 export async function getPostsCount(

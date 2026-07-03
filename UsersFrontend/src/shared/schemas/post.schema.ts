@@ -26,7 +26,6 @@ export const postSchema = z.object({
   createdAt: z.coerce.date(),
   featured: z.boolean(),
   author: AuthorSchema,
-  comments: z.array(CommentSchema),
   commentsCount: z.number().int().nonnegative().optional(),
 });
 
@@ -49,5 +48,11 @@ export const PaginationSchema = z.object({
 
 export const PostSummariesSchema = z.object({
   posts: z.array(PostSummarySchema),
+  pagination: PaginationSchema,
+});
+
+export const PostCommentsResponseSchema = z.object({
+  comments: z.array(CommentSchema),
+  userComment: CommentSchema.nullable(),
   pagination: PaginationSchema,
 });

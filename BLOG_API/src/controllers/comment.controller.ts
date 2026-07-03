@@ -51,18 +51,6 @@ export async function createComment(req: Request, res: Response) {
   res.status(201).json(comment);
 }
 
-export async function getCommentsByPostId(req: Request, res: Response) {
-  const { postId } = req.params;
-  const order = req.query.order;
-
-  const comments = await commentService.getCommentsByPostId({
-    postId: Number(postId),
-    order: order === 'asc' ? 'asc' : 'desc',
-  });
-
-  res.json(comments);
-}
-
 export async function updateComment(req: Request, res: Response) {
   const { id } = req.validatedParams as PostsParams;
   const { content } = req.validatedBody as UpdateComment;

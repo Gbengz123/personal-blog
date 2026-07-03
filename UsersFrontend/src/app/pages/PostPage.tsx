@@ -81,7 +81,7 @@ function PostPage() {
                 </span>
                 <span className="flex items-center gap-1">
                   <Clock size={12} />
-                  {getReadingTime(post.contentText)}
+                  {getReadingTime(post.contentText)} min read
                 </span>
                 <span className="flex items-center gap-1">
                   <Eye size={12} />
@@ -119,11 +119,7 @@ function PostPage() {
           </div>
 
           {/* Comments */}
-          <CommentsSection
-            postId={post.id}
-            comments={post.comments}
-            commentCount={post.commentsCount}
-          />
+          <CommentsSection postId={post.id} />
 
           {/* Related Posts */}
           {/* {related.length > 0 && (
