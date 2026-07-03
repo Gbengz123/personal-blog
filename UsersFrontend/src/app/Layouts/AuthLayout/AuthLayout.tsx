@@ -34,7 +34,7 @@ function AuthLayout() {
             style={{ fontFamily: 'var(--font-serif)' }}
             className="text-xl font-semibold text-foreground"
           >
-            Folio
+            DBlog
           </span>
         </div>
 
@@ -54,7 +54,7 @@ function AuthLayout() {
 
         {/* Footer */}
         <div className="relative z-10 text-xs text-muted-foreground/50">
-          © 2025 Folio
+          © 2026 DBlog
         </div>
       </div>
 

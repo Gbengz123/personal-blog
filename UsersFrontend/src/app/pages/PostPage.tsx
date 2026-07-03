@@ -9,6 +9,7 @@ import getInitials from '../../shared/utils/getInitials';
 import formatDate from '../../shared/utils/formatDate';
 import getReadingTime from '../../shared/utils/getReadingTime';
 import Article from '../../features/posts/components/Article';
+import PostPageSkeleton from '../../shared/components/ui/Skeleton/PostpageSkeleton';
 
 function PostPage() {
   const { id } = useParams();
@@ -22,7 +23,7 @@ function PostPage() {
   return (
     <div className="flex-1 overflow-y-auto" id="pub-scroll">
       {isPending || isError ? (
-        <div>Skeleton...</div>
+        <PostPageSkeleton />
       ) : (
         <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
           {/* Back */}

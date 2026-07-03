@@ -5,6 +5,7 @@ import { Search } from 'lucide-react';
 import Pagination from '../../../shared/components/ui/Pagination';
 import { buildQueryString } from '../../../shared/utils/buildQueryString';
 import { getSummaryPosts } from '../api/post.api';
+import PostsGridSkeleton from '../../../shared/components/ui/Skeleton/PostGridSkeleton';
 
 interface PostGridProps {
   search: string;
@@ -44,7 +45,7 @@ function PostsGrid({ search, tag, page, setPageNum }: PostGridProps) {
   return (
     <>
       {isPending || isError ? (
-        <div>Skeleton...</div>
+        <PostsGridSkeleton />
       ) : (
         <>
           <section className="mx-auto mb-12 max-w-6xl px-4 sm:px-6">
@@ -54,7 +55,7 @@ function PostsGrid({ search, tag, page, setPageNum }: PostGridProps) {
                 <p>No articles found. Try a different search.</p>
               </div>
             ) : (
-              <div className="grid items-stretch grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {postData.posts.map((post) => (
                   <PostCard key={post.id} post={post} />
                 ))}

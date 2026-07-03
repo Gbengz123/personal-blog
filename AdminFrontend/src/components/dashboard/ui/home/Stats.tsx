@@ -18,7 +18,13 @@ function Stats({ data }: StatsProps) {
     {
       label: 'Published',
       value: data.stats.publishedPosts.toString(),
-      change: `${(data.stats.publishedPosts / data.stats.totalPosts) * 100}% of total`,
+      change: `${
+        data.stats.totalPosts
+          ? Math.round(
+              (data.stats.publishedPosts / data.stats.totalPosts) * 100
+            )
+          : 0
+      }% of total`,
       icon: <Globe size={20} />,
       color: 'text-green-500 bg-green-50 dark:bg-green-900/30',
     },

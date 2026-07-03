@@ -11,6 +11,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getPostComments } from '../api/comments.api';
 import Pagination from '../../../shared/components/ui/Pagination';
 import { buildQueryString } from '../../../shared/utils/buildQueryString';
+import CommentCardSkeleton from '../../../shared/components/ui/Skeleton/CommentCardSkeleton';
 
 interface CommentSectionProps {
   postId: number;
@@ -107,12 +108,12 @@ function CommentsSection({ postId }: CommentSectionProps) {
           />
         )}
 
-        {isPending ? (
-          <p className="text-sm text-muted-foreground">Loading comments...</p>
-        ) : isError ? (
-          <p className="text-sm text-destructive">
-            Couldn't load comments. Please try again.
-          </p>
+        {isPending || isError ? (
+          <>
+            <CommentCardSkeleton />
+            <CommentCardSkeleton />
+            <CommentCardSkeleton />
+          </>
         ) : (
           otherComments.map((c) => (
             <CommentCard key={c.id} comment={c} isOwner={false} />
