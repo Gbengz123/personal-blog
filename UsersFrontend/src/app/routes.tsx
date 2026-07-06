@@ -4,11 +4,14 @@ import PostPage from './pages/PostPage';
 import { Navigate } from 'react-router-dom';
 import { MainLayout, AuthLayout } from './Layouts';
 import { LoginPage, SignUpPage, ForgotPWPage } from './pages/Auth';
+import NotFoundPage from './pages/NotFoundPage';
+import { RouteErrorBoundary } from '../shared/components/Error';
 
 const routes: RouteObject[] = [
   {
     path: '/',
     element: <MainLayout />,
+    errorElement: <RouteErrorBoundary />,
     children: [
       {
         index: true,
@@ -23,6 +26,7 @@ const routes: RouteObject[] = [
   {
     path: '/auth',
     element: <AuthLayout />,
+    errorElement: <RouteErrorBoundary />,
     children: [
       {
         index: true,
@@ -41,6 +45,10 @@ const routes: RouteObject[] = [
         element: <ForgotPWPage />,
       },
     ],
+  },
+  {
+    path: '*',
+    element: <NotFoundPage />,
   },
 ];
 

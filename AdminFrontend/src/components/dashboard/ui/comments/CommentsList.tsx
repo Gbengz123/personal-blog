@@ -155,6 +155,7 @@ function CommentsList({
                           logout,
                         })
                       }
+                      disabled={commentDeleteMutation.isPending}
                       className="w-8 h-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-destructive hover:bg-red-50 dark:hover:bg-red-900/20 transition-all cursor-pointer"
                       title="Delete"
                     >

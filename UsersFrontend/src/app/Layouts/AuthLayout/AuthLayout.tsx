@@ -1,9 +1,21 @@
 import { Pen } from 'lucide-react';
 import { Outlet } from 'react-router-dom';
+import { Sun, Moon } from 'lucide-react';
+import { useTheme } from '../../../shared/theme/useTheme';
 
 function AuthLayout() {
+  const {theme, setTheme} = useTheme()
+
   return (
-    <div className="flex min-h-screen flex-1 bg-background">
+    <div className="relative flex min-h-screen flex-1 bg-background">
+      <div className="absolute top-5 right-5">
+        <button
+          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          className="flex size-9 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-all hover:bg-secondary hover:text-foreground"
+        >
+          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+      </div>
       {/* Left decorative panel */}
       <div className="relative hidden flex-col justify-between overflow-hidden border-r border-border bg-sidebar p-12 lg:flex lg:w-2/5">
         {/* Subtle warm texture */}

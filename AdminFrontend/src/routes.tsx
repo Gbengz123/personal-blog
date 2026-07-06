@@ -8,11 +8,14 @@ import LoginForm from './pages/auth/page_content/LoginForm';
 import Dashboard from './pages/dashboard/Dashboard';
 import Home from './pages/dashboard/page_content/Home';
 import PostEditor from './pages/dashboard/page_content/EditPostPage';
+import { RouteErrorBoundary } from './components/Error';
+import NotFoundPage from './pages/NotFoundPage';
 
 const routes: RouteObject[] = [
   {
     path: '/',
     element: <App />,
+    errorElement: <RouteErrorBoundary />,
     children: [
       {
         path: '',
@@ -42,6 +45,7 @@ const routes: RouteObject[] = [
       },
     ],
   },
+  { path: '*', element: <NotFoundPage /> },
 ];
 
 export default routes;

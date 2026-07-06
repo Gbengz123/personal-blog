@@ -75,7 +75,14 @@ function Header({ post, mode }: HeaderProps) {
           </span>
         )}
 
-        <Button variant="accent" size="sm" onClick={submitPost}>
+        <Button
+          variant="accent"
+          size="sm"
+          onClick={submitPost}
+          disabled={
+            createPostMutation.isPending || updatePostMutation.isPending
+          }
+        >
           <Globe size={14} />
           {mode === 'edit' ? 'Update Post' : 'Create Post'}
         </Button>
