@@ -10,6 +10,7 @@ import type {
 } from '../error/error.types';
 import { safeJson } from './safeJson';
 
+const API_URL = import.meta.env.VITE_API_URL;
 interface ApiRequestOptions<Tschema extends ZodType> {
   url: string;
   method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -28,7 +29,7 @@ async function apiRequest<Tschema extends ZodType>({
   logout,
 }: ApiRequestOptions<Tschema>): Promise<z.infer<Tschema>> {
   try {
-    const res = await fetch(`http://localhost:3000/api/${url}`, {
+    const res = await fetch(`${API_URL}/${url}`, {
       method,
       headers: {
         'Content-Type': 'application/json',
