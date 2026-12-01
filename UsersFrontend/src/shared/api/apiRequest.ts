@@ -10,7 +10,13 @@ import type {
 } from '../error/error.types';
 import { safeJson } from './safeJson';
 
-const API_URL = import.meta.env.API_URL;
+const API_URL = import.meta.env.VITE_API_URL;
+
+if (!API_URL) {
+  throw new Error(
+    "VITE_API_URL is missing. Check your environment configuration."
+  );
+}
 interface ApiRequestOptions<Tschema extends ZodType> {
   url: string;
   method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
