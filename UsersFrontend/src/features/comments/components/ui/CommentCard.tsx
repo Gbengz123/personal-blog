@@ -58,7 +58,7 @@ function CommentCard({
         initials={
           comment.user
             ? getInitials(comment.user.username)
-            : getInitials(comment.guest_name)
+            : getInitials(comment.guest_name ?? '')
         }
         size="md"
         color={comment.user ? 'accent' : 'default'}
@@ -111,7 +111,7 @@ function CommentCard({
                   <button
                     onClick={() => {
                       setOpen(false);
-                      setEditMode(true);
+                      setEditMode?.(true);
                     }}
                     className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm text-foreground transition-colors hover:bg-secondary"
                   >

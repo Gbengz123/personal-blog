@@ -13,7 +13,7 @@ import z from 'zod';
 import type { PostCommentsResponse } from '../../../shared/types/post';
 
 interface BaseApiOptions {
-  token?: string;
+  token?: string | null;
   logout?: () => void;
 }
 interface CreateCommentOptions extends BaseApiOptions {

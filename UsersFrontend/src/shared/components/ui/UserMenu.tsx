@@ -11,8 +11,6 @@ function UserMenu() {
   const ref = useRef<HTMLDivElement>(null);
   const { user, logout } = useAuth();
 
-  const userName = user.role === 'user' ? user.username : user.fullName;
-
   // Close on outside click
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -32,6 +30,10 @@ function UserMenu() {
     document.addEventListener('keydown', handler);
     return () => document.removeEventListener('keydown', handler);
   }, []);
+
+  if (!user) return null;
+
+  const userName = user.role === 'user' ? user.username : user.fullName;
 
   return (
     <div ref={ref} className="relative">

@@ -9,7 +9,7 @@ import PostsGridSkeleton from '../../../shared/components/ui/Skeleton/PostGridSk
 
 interface PostGridProps {
   search: string;
-  tag: string;
+  tag?: string;
   page: number;
   setPageNum: React.Dispatch<React.SetStateAction<number>>;
 }

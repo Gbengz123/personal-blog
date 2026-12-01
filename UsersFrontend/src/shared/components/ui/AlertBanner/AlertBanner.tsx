@@ -49,7 +49,9 @@ const iconVariants = cva('shrink-0', {
   },
 });
 
-export type BannerVariant = VariantProps<typeof bannerVariants>['variant'];
+export type BannerVariant = NonNullable<
+  VariantProps<typeof bannerVariants>['variant']
+>;
 
 const variantIcons: Record<BannerVariant, LucideIcon> = {
   default: Info,

@@ -16,7 +16,7 @@ interface ApiRequestOptions<Tschema extends ZodType> {
   method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   schema: Tschema;
   body?: unknown;
-  token?: string;
+  token?: string | null;
   logout?: () => void;
 }
 
@@ -77,7 +77,9 @@ async function apiRequest<Tschema extends ZodType>({
     return parsedResponse.data;
   } catch (error) {
     // Re-throw application errors for handleError
-    if ('type' in error) throw error;
+    if (typeof error === 'object' && error !== null && 'type' in error) {
+      throw error;
+    }
 
     // Network failure (fetch never reached server)
     if (error instanceof TypeError && error.message === 'Failed to fetch') {

@@ -23,7 +23,7 @@ const queryClient = new QueryClient({
   }),
 
   mutationCache: new MutationCache({
-    onError: (error, variables, context, mutation) => {
+    onError: (error, variables, _context, mutation) => {
       console.group('[MUTATION ERROR]');
       console.log('Key:', mutation.options.mutationKey);
       console.log('Variables:', variables);
