@@ -171,7 +171,7 @@ function PostsTable({ searchInput, filter, page, setPage }: PostsTableProps) {
           {/* Table footer */}
           <div className="px-5 py-4 border-t border-border flex items-center justify-between gap-4">
             <p className="text-xs text-muted-foreground">
-              Showing {data.posts.length} of {pagintion.total} posts
+              Showing {posts.length} of {pagintion.total} posts
             </p>
             {pagintion?.pages > 1 && (
               <Pagination

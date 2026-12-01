@@ -24,7 +24,7 @@ export type IssuesError = BaseError<'validation-issues'> & {
 
 type FlattenErrorResult = {
   formErrors: string[];
-  fieldErrors: Record<string, string[]>;
+  fieldErrors: Record<string, string[] | undefined>;
 };
 
 // General Api errors e.g 404

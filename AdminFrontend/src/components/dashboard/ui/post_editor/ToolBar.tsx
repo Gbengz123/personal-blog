@@ -30,7 +30,7 @@ function ToolBar({ editor }: { editor: Editor | null }) {
     selector: toolbarStateSelector,
   });
 
-  if (!editor) return null;
+  if (!editor || !editorState) return null;
 
   const toolbarItems: ToolbarItem[] = [
     {
@@ -102,7 +102,7 @@ function ToolBar({ editor }: { editor: Editor | null }) {
             aria-pressed={item.active}
             disabled={item.disabled}
             onClick={() => item.execute(editor)}
-            className={getToolbarButtonClass(item.active, item.disabled)}
+            className={getToolbarButtonClass(!!item.active, !!item.disabled)}
           >
             <Icon size={14} />
           </button>

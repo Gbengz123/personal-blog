@@ -49,7 +49,7 @@ const iconVariants = cva('', {
   },
 });
 
-type ToastVariant = VariantProps<typeof toastVariants>['variant'];
+type ToastVariant = NonNullable<VariantProps<typeof toastVariants>['variant']>;
 
 interface ToastProps {
   message: string;

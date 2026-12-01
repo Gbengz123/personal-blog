@@ -17,7 +17,7 @@ function EditPostPage({ mode }: { mode: Mode }) {
     isSuccess,
   } = useQuery({
     queryKey: ['post', id],
-    queryFn: () => getSavePost({ id, token, logout }),
+    queryFn: () => getSavePost({ id: id ?? '', token, logout }),
     enabled: mode === 'edit',
   });
 
@@ -25,7 +25,7 @@ function EditPostPage({ mode }: { mode: Mode }) {
 
   return (
     <>
-      {!isEditReady || isError ? (
+      {!isEditReady || isError || !postData ? (
         <PostEditorSkeleton />
       ) : (
         <PostEditor mode={mode} postData={postData} />

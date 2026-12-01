@@ -17,7 +17,7 @@ function Home() {
     queryFn: () => getDahsboard({ token, logout }),
   });
 
-  const recent = data?.recentPosts;
+  const recent = data?.recentPosts ?? [];
 
   return (
     <>

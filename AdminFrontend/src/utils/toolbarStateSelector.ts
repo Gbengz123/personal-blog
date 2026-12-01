@@ -1,28 +1,49 @@
 import type { Editor } from '@tiptap/core';
 import type { EditorStateSnapshot } from '@tiptap/react';
 
-export function toolbarStateSelector(ctx: EditorStateSnapshot<Editor>) {
+export function toolbarStateSelector(ctx: EditorStateSnapshot<Editor | null>) {
+  const editor = ctx.editor;
+
+  if (!editor) {
+    return {
+      isBold: false,
+      canBold: false,
+      isItalic: false,
+      canItalic: false,
+      isQuote: false,
+      canQuote: false,
+      isList: false,
+      canList: false,
+      isCode: false,
+      canCode: false,
+      isParagraph: false,
+      isHeading1: false,
+      isHeading2: false,
+      isHeading3: false,
+    };
+  }
+
   return {
-    isBold: ctx.editor.isActive('bold'),
-    canBold: ctx.editor.can().chain().toggleBold().run(),
+    isBold: editor.isActive('bold'),
+    canBold: editor.can().chain().toggleBold().run(),
 
-    isItalic: ctx.editor.isActive('italic'),
-    canItalic: ctx.editor.can().chain().toggleItalic().run(),
+    isItalic: editor.isActive('italic'),
+    canItalic: editor.can().chain().toggleItalic().run(),
 
-    isQuote: ctx.editor.isActive('blockquote'),
-    canQuote: ctx.editor.can().chain().toggleBlockquote().run(),
+    isQuote: editor.isActive('blockquote'),
+    canQuote: editor.can().chain().toggleBlockquote().run(),
 
-    isList: ctx.editor.isActive('bulletList'),
-    canList: ctx.editor.can().chain().toggleBulletList().run(),
+    isList: editor.isActive('bulletList'),
+    canList: editor.can().chain().toggleBulletList().run(),
 
-    isCode: ctx.editor.isActive('codeBlock'),
-    canCode: ctx.editor.can().chain().toggleCodeBlock().run(),
+    isCode: editor.isActive('codeBlock'),
+    canCode: editor.can().chain().toggleCodeBlock().run(),
 
-    isParagraph: ctx.editor.isActive('paragraph'),
+    isParagraph: editor.isActive('paragraph'),
 
-    isHeading1: ctx.editor.isActive('heading', { level: 1 }),
-    isHeading2: ctx.editor.isActive('heading', { level: 2 }),
-    isHeading3: ctx.editor.isActive('heading', { level: 3 }),
+    isHeading1: editor.isActive('heading', { level: 1 }),
+    isHeading2: editor.isActive('heading', { level: 2 }),
+    isHeading3: editor.isActive('heading', { level: 3 }),
   };
 }
 

@@ -5,7 +5,7 @@ import { Menu } from 'lucide-react';
 import Avatar from '../../ui/Avatar';
 import { useAuth } from '../../../context/auth/AuthContext';
 import getInitials from '../../../utils/getInitials';
-import type { Admin } from '../../../types';
+import type { Admin } from '../../../types/userTypes';
 
 interface DashboardTopBarProps {
   theme: Theme;

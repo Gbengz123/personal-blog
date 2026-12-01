@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { JSONContent } from '@tiptap/react';
 import hasText from '../utils/hasText';
 
 // Base post schema i will be getting from my db on the admin side i won't need comments with the post
@@ -9,9 +10,11 @@ export const BasePostSchema = z.object({
   content: z
     .object({
       type: z.literal('doc', 'Post content cannot be empty'),
-      content: z.array(z.unknown()),
+      content: z.array(z.custom<JSONContent>()),
     })
-    .refine((doc) => hasText(doc), { error: 'Post content cannot be empty' }),
+    .refine((doc) => hasText(doc), {
+      error: 'Post content cannot be empty',
+    }),
   contentText: z.string().trim(),
   tags: z.array(z.string()),
   categoryId: z.number().nullable(),

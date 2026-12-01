@@ -12,8 +12,8 @@ export interface CommentsQuery {
   page: number;
   limit: number;
   search: string;
-  status: CommentStatus;
-  authorType: AuthorType;
+  status?: CommentStatus;
+  authorType?: AuthorType;
 }
 
 export type CommentsWithPagination = z.infer<

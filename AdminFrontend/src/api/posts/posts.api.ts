@@ -12,7 +12,7 @@ import { DashboardDataSchema } from '../../zodSchema/dashboard.schema';
 import z from 'zod';
 
 export interface RequestOptions {
-  token: string;
+  token: string | null;
   logout: () => void;
 }
 

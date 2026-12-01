@@ -18,7 +18,7 @@ function PublishSettings({ post, setPost }: PublishSettingsProps) {
     isFetching,
   } = useQuery({
     queryKey: ['categories', token],
-    queryFn: () => getCategories(token, logout),
+    queryFn: () => getCategories(token ?? '', logout),
     staleTime: 1000 * 60 * 10, // 10 min cache
   });
 
@@ -36,7 +36,7 @@ function PublishSettings({ post, setPost }: PublishSettingsProps) {
           </label>
 
           <select
-            value={post.categoryId}
+            value={post.categoryId ?? ''}
             disabled={isPending || isFetching}
             onChange={(e) =>
               setPost({

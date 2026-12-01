@@ -22,6 +22,7 @@ function PostEditor({ mode, postData }: PostEditorProps) {
       contentText: '',
       tags: [],
       categoryId: 1,
+      featured: false,
     } as SavePost;
   });
 

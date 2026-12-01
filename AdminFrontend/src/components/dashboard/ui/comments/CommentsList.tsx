@@ -23,7 +23,7 @@ interface CommentsListProps {
   search: string;
   filter: CommentsFilter;
   page: number;
-  setPage: (page: number) => void;
+  setPage: React.Dispatch<React.SetStateAction<number>>;
 }
 
 function CommentsList({
@@ -66,9 +66,9 @@ function CommentsList({
   });
 
   const pRange = paginationRange(
-    data?.pagination.page,
-    data?.pagination.limit,
-    data?.pagination.total
+    data?.pagination.page ?? 1,
+    data?.pagination.limit ?? 7,
+    data?.pagination.total ?? 0
   );
   return (
     <>
@@ -96,7 +96,7 @@ function CommentsList({
                     initials={
                       c.user
                         ? getInitials(c.user.username)
-                        : getInitials(c.guest_name)
+                        : getInitials(c.guest_name ?? '')
                     }
                     size="md"
                     color={c.user ? 'accent' : 'default'}

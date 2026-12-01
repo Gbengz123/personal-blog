@@ -29,7 +29,7 @@ async function apiRequest<Tschema extends ZodType>({
   logout,
 }: ApiRequestOptions<Tschema>): Promise<z.infer<Tschema>> {
   try {
-    const res = await fetch(`${API_URL}/${url}`, {
+    const res = await fetch(`${API_URL}/api/${url}`, {
       method,
       headers: {
         'Content-Type': 'application/json',

@@ -10,7 +10,9 @@ type MutationConfig<TData, TVariables, TError> = {
   messages?: {
     loading: string;
     success: string;
-    extractionFn?: (fieldErrors: Record<string, string[]>) => string[]; // For extracting field error messages
+    extractionFn?: (
+      fieldErrors: Record<string, string[] | undefined>
+    ) => string[]; // For extracting field error messages
     error?: string;
   };
   invalidateQueries?: QueryKey[];
